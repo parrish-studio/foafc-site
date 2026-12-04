@@ -11,6 +11,101 @@ to see it land.
 Source material for everything below:
 `docs/source/john-chase-website-requests-2026-11.md`.
 
+## Status — end of 2026-12-03
+
+**Stage 1 is done and on `main`.** Four commits, pushed:
+
+| | |
+|---|---|
+| `b1a7b70` | Stop tracking the local dev launcher |
+| `c4c0d90` | Capture John's November content and plan the December launch |
+| `fccf3da` | Put the board's content on the site and rework the Donate page |
+| `d5ab7bb` | Keep the skier's head in frame at every viewport width |
+
+Jeneve sent John an update that evening (thread "website info", 2026-12-03).
+**Read that email before starting the next session** — it is what the board
+has been promised, and it differs from this plan in three ways:
+
+1. **A mobile polish pass was promised** that this plan did not contain:
+   "I'll also do a pass to make it look great on mobile." Add it to the list
+   below.
+2. **No weekend deadline was given.** The draft said "this weekend"; the sent
+   version says "coming soon". There is more room than the plan assumed.
+3. **A short-term Bonfire link was offered** — see the open item below, which
+   contradicts ADR 0007.
+
+The contact-address question was dropped from the email, so it remains
+unasked as well as unresolved. The sauna was dropped from the local-services
+list.
+
+### Asked of John, 2026-12-03, awaiting reply
+
+- The list of events held during 2026.
+- "Bill Koch" rather than "Billy Koch"?
+- Is Eileen McKinnon content to be named publicly in the 2018 entry?
+- Monson Free Library hours and directions; which businesses to list for
+  food, lodging and fuel.
+- Whether to point the trail-sign money at the bridge match rather than the
+  UTV, given the Maine Community Foundation's $25,000 already covers the UTV.
+
+### Settled during the session
+
+- **The hero photograph's softness stays.** It is a scanned 1990s print and
+  reads as period-appropriate under the green overlay. No rescan needed; do
+  not "fix" it.
+- Three contrast failures remain on the home page: gold on forest green at
+  3.98:1, under the 4.5:1 AA floor. It affects the active nav link and the
+  `.eyebrow` labels. **Untouched on purpose** — the gold comes from the Canva
+  prototype, so changing it is a brand decision. The clean fix is a
+  `--color-action-on-dark` token used only on dark surfaces.
+
+### New open item — Bonfire conflicts with ADR 0007
+
+The email tells John "we can link to the temporary store short term." ADR 0007
+says the opposite: link only to an on-demand store, never a time-boxed
+campaign, precisely so the nav cannot go dead on a date nobody remembers.
+
+Megan's Christmas drop *is* a campaign. Linking it means a nav item that stops
+working in January, during the first weeks of the new site's life.
+
+**Resolve before the link ships**, either by amending ADR 0007 with the reason
+for accepting a dead link and a date to remove it, or by holding the link
+until Bonfire is switched to a permanent store. Do not quietly do neither.
+
+### Three bugs worth remembering
+
+All three were invisible to the type checker and to a passing build, and all
+three are now caught by `scripts/verify.mjs`:
+
+1. **`--space-5` does not exist.** The scale skips it. CSS treats an undefined
+   custom property as invalid at computed-value time and falls back to the
+   initial value, so five margins silently became `0` — including one reported
+   as fixed.
+2. **Two `.hero__image` rules both set `object-position`.** The later won; two
+   separate attempts to fix the hero crop edited dead code.
+3. **`margin: 0` on `.teasers` and `.giving`** outranked `.stack > * + *` and
+   collapsed the gaps above them to nothing.
+
+The common thread is CSS failing silently rather than erroring. When a spacing
+or layout change "does not seem to take", check for an override before
+adjusting the value.
+
+### Tooling added this session
+
+`~/.claude/tools/browser-agent` — outside the repo, so no project dependency.
+Drives the installed Chrome headlessly via `playwright-core`.
+
+- `shot.mjs` — screenshots, element clips, and `--measure` for computed box
+  metrics. This is what found every layout bug above.
+- `text.mjs` — rendered `innerText`. Needed because `curl | sed` cannot tell
+  page copy from the contents of a `<style>` block, and reported British
+  spellings that only existed in CSS comments.
+- `contrast.mjs` — WCAG AA audit of every text node against its effective
+  background.
+- `qr.mjs` — decodes QR images.
+
+---
+
 ## Decisions taken 2026-12-03
 
 | Question | Decision |
@@ -25,7 +120,10 @@ recording the exception and the condition for removing it.
 
 ---
 
-## Stage 1 — Content that is now unblocked
+## Stage 1 — Content that is now unblocked — DONE 2026-12-03
+
+_Kept for the reasoning behind each decision. All of it shipped in `fccf3da`
+and `d5ab7bb`; nothing here is outstanding._
 
 All of this is data and copy. No new routes, no new components.
 
@@ -186,9 +284,12 @@ handled anything sale-shaped.
 
 Do not leave these to December 20.
 
-1. **Confirm the registrar and who can change DNS.** `HANDOFF.md` has this as
-   "_confirm registrar and login_". It is the single hardest blocker on the
-   date and nobody has checked it. **Do this first, this week.**
+1. **Confirm the registrar and who can change DNS.** `HANDOFF.md` still has
+   this as "_confirm registrar and login_". **Still unchecked as of
+   2026-12-03, and still the single biggest risk to the date.** Everything
+   else on this page is work Jeneve controls; this one depends on finding a
+   credential that may sit with someone no longer involved. It was not in the
+   email to John either, so nobody is looking for it. **Do this first.**
 2. Add the domain in Vercel, set DNS, verify.
 3. Flip the production host so `isProductionHost` is true and indexing is
    allowed — `apps/foafc/src/site.ts` already handles this from one variable.
@@ -206,11 +307,17 @@ Do not leave these to December 20.
 
 In rough priority order:
 
-1. **Facebook pull for events and news.** Jeneve now has admin access, which
+1. **A mobile polish pass.** Promised to John by email on 2026-12-03. Nothing
+   specific is broken — the pages were checked at 390px during the session —
+   but it was offered, so it needs a deliberate pass rather than an assumption.
+2. **The bridge match and the vintage trail signs on the Donate page.**
+   Stage 2 below. John asked directly and the grant match is time-sensitive;
+   this is the most valuable remaining item, not the photos.
+3. **Facebook pull for events and news.** Jeneve now has admin access, which
    unblocks ADR 0005's intended design. This retires `events.ts`.
-2. **Trail status banner.** See `docs/plans/trail-status.md` — the direction is
+4. **Trail status banner.** See `docs/plans/trail-status.md` — the direction is
    still under review there.
-3. **Per-trail photos.** Needs trail detail routes. John has already sorted the
+5. **Per-trail photos.** Needs trail detail routes. John has already sorted the
    Drive into per-trail folders: Craig's Trail Loop, Raven Tag, Bobcat Blaze,
    Coyote Connector, Snake, Arthur's, plus Winter Grooming, Summer trails,
    Volunteer maintenance, RTP culverts, Trail Fairies, Dogs on trails.
