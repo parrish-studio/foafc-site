@@ -78,8 +78,8 @@ Prototype nav as built: Home · Trails · About · Blog · Events · Admin, plus
 
 ## 7. Content still needed
 
-- [ ] Events: races, volunteer days, community events, recurring programs
-- [ ] Board member bios and optional photos
+- [x] Events: three upcoming supplied by John 2026-11-16 and live. **Still needed: the list of events held during 2026.**
+- [ ] Board member bios and optional photos — John, Sue and Jeneve done; **six still outstanding** since the September 19 request.
 - [ ] Social links (Instagram, Facebook; YouTube and X don't exist)
 - [ ] Public contact email
 - [ ] Trail photos, especially summer, fall, events, and volunteer work
@@ -88,7 +88,7 @@ Prototype nav as built: Home · Trails · About · Blog · Events · Admin, plus
 - [ ] About Monson and other things to do in town
 
 Notes at the end of the board brief (Sept 19 meeting):
-- **Day pass is $20, not $10, and there is also a Family pass.** The prototype and Canva donate copy still show $10. Day $20 and season $150 were confirmed verbally by the board on 2026-11-01; the Family pass amount is still unrecorded.
+- **Day pass is $20, not $10.** The prototype and Canva donate copy still show $10. Day $20 and season $150 were confirmed by the board on 2026-11-01, and the **Family pass at $350** by John Chase on 2026-11-16. All three are live.
 - Link trail cards to photos, Facebook, or voting
 - "93 days" (context unclear — possibly the season length)
 - Dynamic content wanted: the trail report, projects, articles
@@ -108,5 +108,20 @@ Notes at the end of the board brief (Sept 19 meeting):
 5. How to pull Facebook events and posts in automatically
 6. Donation processor
 7. ~~Heading typeface~~ — resolved (Fraunces + Libre Franklin). Still open: whether amber and cream follow the prototype or the brand docs
-8. ~~Pricing: Day $20, Season $150~~ — **confirmed verbally, 2026-11-01.** Still open: the **Family pass amount**, which has never been written down.
+8. ~~Pricing~~ — **closed 2026-11-16.** Day $20, Season $150, **Family $350**. The family amount came from John Chase by email; it was the longest-running open question on the project.
 9. ~~Whether the Shop/Bonfire link appears in the new nav~~ — **resolved 2026-11-01, ADR 0007.** A single link out to a Bonfire store, branded on Bonfire's side. Blocked on the board relaunching the ended campaign as an on-demand store, and on finding who holds the Bonfire login.
+
+---
+
+## 10. Launch
+
+**Target: December 21, 2026** — DNS cutover from Wix. Committed to the board by
+email on 2026-12-03.
+
+The working plan is `docs/plans/december-launch.md`. Content John Chase supplied
+in November is transcribed in
+`docs/source/john-chase-website-requests-2026-11.md`.
+
+Scope was set on 2026-12-03: **content first.** Everything the board has given
+us becomes real content for launch; photo galleries, the Summer/Winter photos
+section, the rental tab and local-services links follow in January.

@@ -108,3 +108,53 @@ These are board decisions, already in the board questions list:
   but explicitly permits donations (ADR 0004). Selling passes rather than
   suggesting them would break that, and would also be untrue — the trails are
   free to use.
+
+## Brand logos on the Donate page
+
+Each online method shows the payment brand's own wordmark in place of a text
+heading. The files in `apps/foafc/src/assets/giving/` come from PayPal's own
+asset CDN:
+
+```
+https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-color.svg
+https://www.paypalobjects.com/paypal-ui/logos/svg/venmo-color.svg
+```
+
+**These are third-party trademarks.** They identify the service that handles
+the payment, which is what both brands publish them for, but they are not
+covered by this repository's MIT licence and belong to PayPal, Inc. Do not
+recolour, redraw or stretch them.
+
+## QR codes were tried and removed
+
+A scannable code was added beside each button and then taken out again: a QR
+code on a web page asks someone to pick up a second device to reach a link
+they could simply click. It makes sense on a poster, not here.
+
+**The finding that came out of it is worth keeping, because it will matter
+again if codes are ever printed.** The board supplied QR images in September
+2026. Decoded:
+
+| Supplied code | Resolves to | Verdict |
+|---|---|---|
+| PayPal | `paypal.com/ncp/payment/Q2GV9XXL9CLPL` | Matches the configured link exactly |
+| Venmo | `paypal.com/qrcodes/venmocs/7ce79126-343e-4bb7-924a-dac3de7aa80b` | **Does not match** `venmo.com/u/FOAFC` |
+
+The Venmo code may well be a legitimate PayPal-issued code for the
+organisation's Venmo profile — its embedded timestamp matches the day it was
+sent — but nothing in the URL proves it, and "probably fine" is not a standard
+to apply to where donations land.
+
+**So: never publish a QR code somebody sends you. Generate it from a link you
+have already verified, and decode the result before it goes out.** A QR code
+is the one thing on a donation page a human reviewer cannot check by looking.
+
+To generate one (for print, a sign, or a newsletter), using `qrcode` installed
+transiently rather than as a dependency of this repo:
+
+```sh
+npx qrcode -o paypal-qr.png "https://www.paypal.com/ncp/payment/Q2GV9XXL9CLPL"
+```
+
+Then scan the output with a phone before it is used, and confirm it lands
+where it should.

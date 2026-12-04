@@ -88,3 +88,42 @@ rather than after:
   adding an edit field.
 - Deleting a blog post does not retract anything already pushed to Facebook.
   Accepted as a non-feature; see the plan.
+
+---
+
+## Amendment, 2026-12-03 — a temporary file-backed Events list
+
+**The direction above is unchanged. This records a time-boxed exception to how
+it is implemented.**
+
+At the December 21 launch the Facebook pull does not exist, so the Events page
+had nothing on it. Meanwhile John Chase had sent three dated events by email on
+2026-11-16 and asked for them to be published. Launching with an empty Events
+page while holding content the board had given us was the worse of the two
+options.
+
+**Events are therefore served from `apps/foafc/src/data/events.ts`, a
+hand-maintained TypeScript file, until the Facebook pull is live.**
+
+What this exception does *not* change:
+
+- **Events still originate on Meta.** The file is a mirror maintained by hand
+  because the automatic mirror is not built, not a new origin. The page still
+  tells readers that Facebook is where events are announced first.
+- **No Keystatic collection for `Events` or `News`.** Both names stay reserved.
+  The prohibition in this ADR was aimed at giving board members a CMS surface
+  that would compete with Facebook, and a code file that only the webmaster can
+  edit does not create one. That it is awkward to edit is the point: it keeps
+  the arrangement visibly temporary.
+
+### Condition for removing it
+
+When the Facebook pull is live: delete `data/events.ts`, delete its import in
+`pages/events.astro`, render the pulled feed, and delete this amendment.
+
+### Known weakness
+
+The file is read at build time, so a static site that has not been rebuilt will
+show a stale event as upcoming. Until the pull replaces it, a scheduled rebuild
+is what keeps the page honest. This weakness is itself an argument for not
+leaving the stopgap in place long.
