@@ -23,8 +23,8 @@ Never put passwords, tokens or recovery codes in this file or anywhere in the re
 |---|---|---|---|---|---|---|
 | GitHub — `parrish-studio/foafc-site` | Source code | parrish-studio org (Jeneve) | Jeneve | Free | — | — |
 | Wix | Current live site (to be retired) | _confirm_ | _confirm_ | Business plan, prepaid | **March 2028** | _TBD_ |
-| Domain registrar — friendsofafiercechase.org | Domain | _confirm registrar and login_ | | | _confirm_ | _TBD_ |
-| DNS | Points domain at hosting | _TBD_ | | | | |
+| Domain registrar — friendsofafiercechase.org | Domain | **Tucows Domains Inc. (IANA 69), resold through Wix** — so the Wix login is the domain login | Whoever holds the Wix account | Included with Wix | **Registry expiry 11 March 2029** | With the Wix account |
+| DNS | Points domain at hosting | **Wix** — nameservers are `ns10.wixdns.net` and `ns11.wixdns.net` | Whoever holds the Wix account | — | — | With the Wix account |
 | Vercel (Hobby) | Site hosting and deploys | **Jeneve's personal Vercel account** (interim — see "Open: move hosting to the org") | Jeneve only | Free; non-commercial use only | — | Jeneve's own login |
 | rclone remote `foafc` | Read-only Drive access for pulling brand assets | Webmaster's personal Google account | Jeneve | Free | Shared client ID retires during 2026 | Local `~/.config/rclone/rclone.conf` (not in the repo) |
 | Keystatic (GitHub mode) | Board content editing at `/keystatic` | Keystatic GitHub App installed on parrish-studio (_to set up_) | Jeneve | Free | — | App secrets in hosting env vars |
@@ -34,6 +34,56 @@ Never put passwords, tokens or recovery codes in this file or anywhere in the re
 | Bonfire | Merch, print on demand | **Login holder unknown — needed to relaunch the store (ADR 0007)** | | Free | — | Verified nonprofit org page: `bonfire.com/org/friends-of-a-fierce-chase-cross-country-ski-trails-991538734`. $269 raised lifetime. The one campaign, `bonfire.com/friends-of-fierce-chase-merch`, **ended 15 Jan 2026** (10 of a 20 goal, $146) and is not buyable. See "Merch" below. |
 | PayPal / Venmo | Donations | _confirm_ | | Fees per transaction | — | |
 | Google Search Console / Business Profile | SEO | _TBD_ | | Free | — | |
+
+## The domain, and what the cutover actually requires
+
+Checked by WHOIS and DNS lookup on 2026-12-04, because `HANDOFF.md` had the
+registrar as "confirm" and it was the biggest unknown left before launch.
+
+| | |
+|---|---|
+| Registrar | Tucows Domains Inc., IANA 69, via OpenSRS |
+| Registered | 11 March 2026 |
+| Registry expiry | 11 March 2029 |
+| Nameservers | `ns10.wixdns.net`, `ns11.wixdns.net` |
+| Status | `clientTransferProhibited`, `clientUpdateProhibited` |
+
+**There is no separate registrar account to find.** Tucows is the wholesale
+registrar Wix resells through, so the domain was bought inside Wix and the Wix
+login *is* the domain login. The outstanding question was never "which
+registrar" — it is **who holds the Wix account**, which is the same row this
+file already had as "confirm". One question, not two.
+
+### Cutover: change the records, do not transfer the domain
+
+DNS is served by Wix, and Wix lets you point a domain it manages at an
+external host. So the cutover is:
+
+1. Add `friendsofafiercechase.org` to the Vercel project.
+2. Vercel shows the exact records to create — take them from that screen
+   rather than from memory or from this file; they are Vercel's to change.
+3. Enter those records in the Wix domain's DNS settings.
+4. Flip `SITE_URL` so the build treats the real domain as production.
+
+**Do not transfer the domain to another registrar before launch.** It is not
+needed — pointing the records is enough — and a transfer adds an auth code, a
+five-day window and the two locks above to a date that has already been
+promised to the board. Transfer later, calmly, if the org wants the domain
+away from Wix.
+
+### The locks
+
+`clientTransferProhibited` and `clientUpdateProhibited` are normal defaults and
+are not an obstacle to editing DNS records, which happens at the nameserver
+rather than the registry. They *would* matter for a transfer. Another reason
+to leave the transfer alone for now.
+
+### Wix stays paid either way
+
+Wix is prepaid to March 2028, and the domain registration is bound up with
+that account. Do not cancel Wix at launch just because the site has moved —
+the domain is in there. Retiring Wix is a separate decision with its own
+checklist, and the registration has to be dealt with first.
 
 ## External services with no account
 

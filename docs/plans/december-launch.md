@@ -296,12 +296,17 @@ handled anything sale-shaped.
 
 Do not leave these to December 20.
 
-1. **Confirm the registrar and who can change DNS.** `HANDOFF.md` still has
-   this as "_confirm registrar and login_". **Still unchecked as of
-   2026-12-03, and still the single biggest risk to the date.** Everything
-   else on this page is work Jeneve controls; this one depends on finding a
-   credential that may sit with someone no longer involved. It was not in the
-   email to John either, so nobody is looking for it. **Do this first.**
+1. ~~Confirm the registrar and who can change DNS.~~ **Answered 2026-12-04 by
+   WHOIS.** The registrar is Tucows, resold through Wix, and the nameservers
+   are Wix's — so there is no separate registrar account to hunt for, and the
+   Wix login is the domain login. Full detail in `HANDOFF.md`.
+
+   **What remains is one question, for the board: who holds the Wix
+   account?** That is the only credential the cutover needs.
+
+   The cutover is to point DNS records at Vercel from inside Wix. **Do not
+   transfer the domain** before launch: it is unnecessary, and it would add an
+   auth code, a five-day window and two registry locks to a promised date.
 2. Add the domain in Vercel, set DNS, verify.
 3. Flip the production host so `isProductionHost` is true and indexing is
    allowed — `apps/foafc/src/site.ts` already handles this from one variable.
