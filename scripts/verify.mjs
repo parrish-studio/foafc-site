@@ -379,7 +379,12 @@ function eachLine(relative, fn) {
 // line, so `the\n{ORG.shortName}` renders as "theA Fierce Chase". It is
 // invisible in the source and obvious on the page. This looks for the symptom
 // in the built HTML instead: a word running straight into a capital, a digit
-// or punctuation-then-letter.
+// or punctuation-then-letter — and, since it happened, a NUMBER running
+// straight into a word ("27years old"), which the first pattern missed
+// because it requires letters before the join.
+//
+// Three or more letters after the digit, so that real units survive: "10km",
+// "5k" and "2026" are fine, "27years" is not.
 // ---------------------------------------------------------------------------
 const dist = path.join(root, 'apps/foafc/dist/client');
 const builtPages = existsSync(dist)
@@ -392,7 +397,7 @@ if (builtPages === null) {
   // Words that legitimately run letters together. Keep this short: every
   // entry here is a check that no longer runs.
   const allowed = [/PayPal/g, /GitHub/g, /YouTube/g, /OpenStreetMap/g, /JavaScript/g];
-  const suspicious = /[a-z]{2,}(?:[A-Z][a-z]|\d|[:;,.][A-Za-z])/g;
+  const suspicious = /[a-z]{2,}(?:[A-Z][a-z]|\d|[:;,.][A-Za-z])|\d[a-z]{3,}/g;
 
   for (const file of builtPages) {
     const where = `apps/foafc/dist/client/${file}`;

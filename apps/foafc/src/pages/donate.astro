@@ -1,6 +1,7 @@
 ---
+import { BRIDGE_APPEAL, TRAIL_SIGNS } from '../data/appeal';
 import { GIVING_METHODS } from '../data/giving';
-import { ORG, SUGGESTED_DONATIONS } from '../data/org';
+import { ORG, SOCIAL, SUGGESTED_DONATIONS } from '../data/org';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 /*
@@ -55,6 +56,20 @@ function logoUrlFor(file: string): string | undefined {
           ))
         }
       </ul>
+    </section>
+
+    <section class="appeal">
+      <h2>{BRIDGE_APPEAL.title}</h2>
+      <p>
+        {BRIDGE_APPEAL.grantSource.charAt(0).toUpperCase() + BRIDGE_APPEAL.grantSource.slice(1)}
+        {' '}has awarded us {BRIDGE_APPEAL.grantAmount} to replace two bridges over Monson
+        Stream, at {BRIDGE_APPEAL.bridges[0]} and {BRIDGE_APPEAL.bridges[1]}.
+      </p>
+      <p>
+        The grant asks us to raise {BRIDGE_APPEAL.matchAmount} of the cost ourselves. Every
+        donation between now and then goes toward that, and every dollar of it unlocks
+        roughly ten more.
+      </p>
     </section>
 
     <section>
@@ -121,6 +136,35 @@ function logoUrlFor(file: string): string | undefined {
           </ul>
         )
       }
+    </section>
+
+    <section>
+      <h2>Vintage trail signs</h2>
+      <p>
+        We have taken down a number of the original wooden trail signs, hand-painted and {
+          TRAIL_SIGNS.ageYears
+        }{' '}years old, which went up when the trails opened in {TRAIL_SIGNS.installedYear}.
+        They are looking for walls to hang on, and selling them supports the trails.
+      </p>
+      <p>
+        {/*
+          No price and no button: ADR 0004 forbids commercial use on this
+          plan, and this is also simply how you sell a handful of unique
+          second-hand objects.
+
+          Facebook rather than an email address on purpose. The site does not
+          publish a contact address yet, because the only one available is
+          John Chase's personal inbox and the board has not decided whether to
+          put one person's mailbox up as the organisation's front door (see
+          HANDOFF.md). The Facebook page is already the organisation's public
+          channel, has more than one admin, and is where ADR 0005 puts
+          conversation anyway. Revisit when a contact address is settled.
+        */}
+        If you would like one, send us a message on{' '}
+        <a href={SOCIAL[0].href} target="_blank" rel="noopener noreferrer">
+          Facebook<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>{' '}and we will send photographs and sort out the details.
+      </p>
     </section>
 
     <section>
