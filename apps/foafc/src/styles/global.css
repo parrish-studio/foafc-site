@@ -370,6 +370,18 @@ a:hover {
   align-items: center;
 }
 
+/*
+ * Past a point, a fixed-height hero stops being a photograph and becomes a
+ * letterbox: the image scales with the viewport width while the band stays
+ * 30rem, so a 2560px screen saw about a fifth of the picture. Grow the hero
+ * with the viewport so the crop stays a similar slice at any width.
+ */
+@media (min-width: 75rem) {
+  .hero {
+    min-height: min(38rem, 34vw);
+  }
+}
+
 .hero__image {
   position: absolute;
   inset: 0;
@@ -378,20 +390,28 @@ a:hover {
   height: 100%;
   object-fit: cover;
   /*
-   * Bias the crop upward. The default `center` cut the skier off at the
-   * shoulders on any wide screen — the board noticed, and they were right:
-   * a decapitated skier is a bad first impression. Her head sits at about
-   * 13% down the frame, so the band has to start above that.
+   * THE ONLY object-position for this image. There were briefly two rules for
+   * `.hero__image`, both setting it; the later one won and the earlier was
+   * dead. If you add another, you will silently break this one.
    *
-   * The sled is the cost. On a wide viewport the picture is cropped to
-   * roughly a third of its height and there is no value that keeps both a
-   * head at 13% and a sled at 98%; the head wins. Narrow and tall viewports
-   * crop far less and still show the whole scene, sled included.
+   * Why 5%, and why it cannot be a comfortable middle value:
    *
-   * Tied to `min-height` above: raising the hero lets more of the frame
-   * through, so if that changes, re-check this.
+   * The fraction of the picture cropped off the top is
+   *   object-position-Y x (1 - hero height / scaled image height)
+   * and as the viewport widens that bracket approaches 1, so the crop
+   * approaches object-position-Y itself. A value tuned on a 1280px screen
+   * therefore fails on a 2560px one — which is exactly what happened: 42%
+   * held both figures on a laptop and beheaded the skier on a large monitor.
+   *
+   * Her jacket starts 13.4% down the frame (measured, not guessed) and her
+   * head is above that, so the crop must stay under about 7% at ANY width.
+   * 5% leaves margin. Anything larger is a bug waiting for a wider screen.
+   *
+   * The sled is the cost on desktop: no single value keeps a head at ~10%
+   * and a sled at ~98% in a short band. Narrow and tall viewports barely
+   * crop at all and still show the whole scene, sled included.
    */
-  object-position: center 18%;
+  object-position: 50% 5%;
 }
 
 /*
@@ -411,15 +431,6 @@ a:hover {
   z-index: -1;
   background-color: var(--color-brand);
   opacity: 0.78;
-}
-
-/*
- * 42% is the one value that holds both figures: higher cuts the sled out of
- * the bottom, lower takes the skier's head off. Re-check this if the hero
- * height changes.
- */
-.hero__image {
-  object-position: 50% 42%;
 }
 
 .hero__content {

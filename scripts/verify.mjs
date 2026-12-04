@@ -205,6 +205,76 @@ function eachLine(relative, fn) {
 }
 
 // ---------------------------------------------------------------------------
+// 5c. No selector sets the same property twice outside a media query.
+//
+// Two rules for one selector both setting `object-position` is legal CSS: the
+// later wins and the earlier is dead. Nothing warns. The hero image carried
+// exactly that for weeks, so two separate attempts to fix the crop edited a
+// rule that had no effect, and the page looked fixed at the width it was
+// checked at and broken at every other.
+//
+// Rules inside @media are skipped: redeclaring a property per breakpoint is
+// the entire point of a media query. So are grouped selectors — writing
+// `.a, .b { gap: 1rem }` and then `.b { gap: 2rem }` is a base style with a
+// deliberate override, not a mistake. Only a selector that appears ALONE in
+// two rules, both setting the same property, is counted.
+// ---------------------------------------------------------------------------
+{
+  const files = tracked.filter((f) => f.endsWith('.css') && !f.startsWith('packages/tokens/'));
+  for (const file of files) {
+    let css = (read(file) ?? '').replace(/\/\*[\s\S]*?\*\//g, '');
+
+    // Drop at-rule blocks (@media, @supports) along with their contents.
+    let out = '';
+    for (let i = 0; i < css.length; i++) {
+      if (css[i] === '@') {
+        const brace = css.indexOf('{', i);
+        if (brace === -1) break;
+        let depth = 0;
+        let j = brace;
+        for (; j < css.length; j++) {
+          if (css[j] === '{') depth++;
+          else if (css[j] === '}' && --depth === 0) break;
+        }
+        i = j;
+        continue;
+      }
+      out += css[i];
+    }
+
+    const seen = new Map(); // "selector|property" -> true
+    for (const match of out.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const selectors = match[1].split(',').map((x) => x.trim().replace(/\s+/g, ' ')).filter(Boolean);
+      const props = [
+        ...new Set(
+          [...match[2].matchAll(/(^|;)\s*([a-z-]+)\s*:/g)].map(([, , name]) => name),
+        ),
+      ].filter((name) => !name.startsWith('--'));
+
+      // A grouped rule is a base style; specialising one of its selectors
+      // afterwards is intended. Only single-selector rules are tracked.
+      if (selectors.length !== 1) continue;
+
+      for (const selector of selectors) {
+        for (const prop of props) {
+          const key = `${selector}|${prop}`;
+          if (seen.has(key)) {
+            const line = out.slice(0, match.index).split('\n').length;
+            fail(
+              'css-duplicate',
+              file,
+              line,
+              `"${selector}" sets ${prop} in more than one rule — the later wins and the earlier is dead code`,
+            );
+          }
+          seen.set(key, true);
+        }
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 5a. Every custom property referenced actually exists.
 //
 // `margin-top: var(--space-5)` is not an error. CSS treats an undefined
