@@ -2,6 +2,20 @@
 import { GIVING_METHODS } from '../data/giving';
 import { ORG, SUGGESTED_DONATIONS } from '../data/org';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+/*
+ * Brand logos, resolved by filename from `giving.ts`. Globbed rather than
+ * imported one by one so adding a method with a logo needs no change here.
+ */
+const logoUrls = import.meta.glob<string>('../assets/giving/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+function logoUrlFor(file: string): string | undefined {
+  return logoUrls[`../assets/giving/${file}`];
+}
 ---
 
 <BaseLayout
@@ -10,39 +24,37 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <div class="container page stack">
     <div class="page-header">
-      <p class="eyebrow">Donate / Join</p>
-      <h1>Help Us Keep the Trails Open.</h1>
-      <p class="page-header__lede">
-        Make room for more fresh air, more shared miles, and more moments outside.
-      </p>
+      <p class="eyebrow">Donate</p>
+      <h1>Keep the Trails Open</h1>
+      <p class="page-header__lede">Support our volunteer-maintained trail system.</p>
     </div>
 
     <section>
       <p>
-        This trail system is supported and maintained entirely by volunteers. It is open to the
-        public because of your donations. As a 501(c)(3) nonprofit, all contributions are
-        tax-deductible.
+        This trail system is supported and maintained entirely by volunteers. We are open to
+        the public only because of your donations. As a 501(c)(3) nonprofit, all contributions
+        are tax-deductible.
       </p>
     </section>
 
     <section>
-      <h2>Choose your trail pass</h2>
-      <p>
-        The trails are free to use. These are suggested amounts, not fees — give what works for
-        you, and come ski either way.
-      </p>
-      <ul class="fact-list">
+      <h2>Suggested donations</h2>
+      {/*
+        Not `.fact-list`. These look like that list but do a different job: the
+        trails page states figures, this page makes an ask. Sharing the class
+        meant every change here also changed the trail statistics.
+      */}
+      <ul class="passes">
         {
           SUGGESTED_DONATIONS.map((tier) => (
-            <li>
-              <span class="fact-list__label">{tier.label}</span>
-              <span class="fact-list__value">{tier.amount}</span>
-              <span class="fact-list__note">{tier.note}</span>
+            <li class="passes__item">
+              <span class="passes__label">{tier.label}</span>
+              <span class="passes__amount">{tier.amount}</span>
+              {tier.note && <span class="passes__note">{tier.note}</span>}
             </li>
           ))
         }
       </ul>
-      <p class="note">Any amount helps, and no amount is expected.</p>
     </section>
 
     <section>
@@ -55,22 +67,52 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         ) : (
           <ul class="giving">
             {GIVING_METHODS.map((method) => (
-              <li class="giving__item">
-                <h3 class="giving__label">{method.label}</h3>
-                <p class="giving__description">{method.description}</p>
+              <li class={`giving__item giving__item--${method.kind}`}>
+                <div class="giving__intro">
+                  <h3 class="giving__label">
+                    {
+                      method.kind === 'link' && method.logo && logoUrlFor(method.logo) ? (
+                        <>
+                          <img
+                            class="giving__logo"
+                            src={logoUrlFor(method.logo)}
+                            alt=""
+                            loading="lazy"
+                          />
+                          <span class="visually-hidden">{method.label}</span>
+                        </>
+                      ) : (
+                        method.label
+                      )
+                    }
+                  </h3>
+                  <p class="giving__description">{method.description}</p>
+                </div>
                 {method.kind === 'mail' ? (
-                  <>
-                    <p>Made out to {method.payTo}:</p>
+                  <div class="giving__action">
+                    <p class="giving__payee">Make checks payable to:</p>
+                    {/*
+                      Payee and address as one block, the way it goes on the
+                      envelope. Splitting them meant a long legal name wrapping
+                      across two lines of prose above a second, separate box.
+                    */}
                     <address class="address">
+                      <span class="address__name">{method.payTo}</span>
                       {method.address.map((line) => (
                         <span>{line}</span>
                       ))}
                     </address>
-                  </>
+                  </div>
                 ) : (
-                  <p>
-                    <a class="button" href={method.href} rel="noopener">
+                  <p class="giving__action">
+                    <a
+                      class="button"
+                      href={method.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {method.action}
+                      <span class="visually-hidden"> (opens in a new tab)</span>
                     </a>
                   </p>
                 )}
@@ -86,7 +128,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>
         {ORG.legalName} is a {ORG.charityStatus}, effective {ORG.effectiveDate}. Our EIN is {
           ORG.ein
-        }. Keep your receipt or cancelled cheque for your records.
+        }.
       </p>
     </section>
   </div>

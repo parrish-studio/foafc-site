@@ -39,12 +39,7 @@ const largerHref = `https://www.google.com/maps/search/?api=1&query=${query}`;
   ></iframe>
 
   <p class="trailhead__actions">
-    <a class="button" href={directionsHref} rel="noopener">Directions</a>
-    <a href={largerHref} rel="noopener">View larger map</a>
-  </p>
-
-  <p class="trailhead__caveat">
-    The pin shows the access road. Parking is off Elliottsville Rd near Mathews Rd — watch for
-    the trailhead sign.
+    <a class="button" href={directionsHref} target="_blank" rel="noopener noreferrer">Directions<span class="visually-hidden"> (opens in a new tab)</span></a>
+    <a href={largerHref} target="_blank" rel="noopener noreferrer">View larger map<span class="visually-hidden"> (opens in a new tab)</span></a>
   </p>
 </section>

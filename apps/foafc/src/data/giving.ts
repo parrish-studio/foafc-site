@@ -39,11 +39,23 @@ export interface GivingLink extends GivingMethodBase {
   href: string;
   /** Text on the link itself. */
   action: string;
+  /**
+   * The payment brand's own logo, from PayPal's asset CDN
+   * (paypalobjects.com/paypal-ui/logos/svg). These are third-party
+   * trademarks, used to identify the service that handles the payment, which
+   * is what both brands publish them for. They are NOT covered by this
+   * repository's MIT licence and belong to PayPal, Inc.
+   *
+   * Do not recolour or redraw them; brand guidelines forbid it, and a
+   * hand-drawn approximation of a payment logo on a donation page is exactly
+   * the sort of thing that makes a donor hesitate.
+   */
+  logo?: string;
 }
 
 export interface GivingByMail extends GivingMethodBase {
   kind: 'mail';
-  /** Who the cheque is made out to. */
+  /** Who the check is made out to. */
   payTo: string;
   address: readonly string[];
 }
@@ -51,14 +63,14 @@ export interface GivingByMail extends GivingMethodBase {
 export type GivingMethod = GivingLink | GivingByMail;
 
 /**
- * Configured methods, in the order they should appear. Online first, cheque
+ * Configured methods, in the order they should appear. Online first, check
  * last — slowest to arrive, but nothing is lost to fees.
  *
  * Both destinations were verified before being published here, because a wrong
  * one sends a donor's money to a stranger:
  *   - venmo.com/u/FOAFC resolves to "Friends of A Fierce Chase Cross Country
  *     Ski Trails" and is a Venmo charity profile.
- *   - The PayPal link is from the organisation's own exported configuration.
+ *   - The PayPal link is from the organization's own exported configuration.
  *
  * Verify the same way before ever changing one.
  */
@@ -69,6 +81,7 @@ export const GIVING_METHODS: readonly GivingMethod[] = [
     label: 'PayPal',
     description: 'Card or PayPal balance. You choose the amount.',
     action: 'Give with PayPal',
+    logo: 'paypal-logo.svg',
     // PayPal "No-Code Checkout" link, custom amount. See docs/plans/giving.md:
     // PayPal also offers a dedicated nonprofit Donate button, which reads as a
     // donation rather than a payment and may carry reduced 501(c)(3) rates.
@@ -81,12 +94,13 @@ export const GIVING_METHODS: readonly GivingMethod[] = [
     label: 'Venmo',
     description: 'Our charity profile, @FOAFC, if Venmo is already on your phone.',
     action: 'Give with Venmo',
+    logo: 'venmo-logo.svg',
     href: 'https://venmo.com/u/FOAFC',
   },
   {
     kind: 'mail',
-    id: 'cheque',
-    label: 'By cheque',
+    id: 'check',
+    label: 'By check',
     description: 'Slowest to arrive, but nothing is lost to processing fees.',
     payTo: 'Friends of A Fierce Chase Cross Country Ski Trails',
     // One-t spelling deliberate; see the note in data/org.ts.

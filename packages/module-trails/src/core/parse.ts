@@ -106,7 +106,10 @@ function parseMeta(value: unknown, path: string): TrailSystemMeta {
     totalMilesLabel: asString(raw.totalMilesLabel, `${path}.totalMilesLabel`),
     mapPdf: asOptionalString(raw.mapPdf, `${path}.mapPdf`),
     access: asOptionalString(raw.access, `${path}.access`),
-    funders: raw.funders === undefined ? undefined : asStringArray(raw.funders, `${path}.funders`),
+    supporters:
+      raw.supporters === undefined
+        ? undefined
+        : asStringArray(raw.supporters, `${path}.supporters`),
   };
 }
 

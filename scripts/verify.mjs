@@ -205,6 +205,48 @@ function eachLine(relative, fn) {
 }
 
 // ---------------------------------------------------------------------------
+// 5a. Every custom property referenced actually exists.
+//
+// `margin-top: var(--space-5)` is not an error. CSS treats an undefined
+// custom property as an invalid value at computed-value time and quietly falls
+// back to the initial value — 0 for a margin. Nothing warns, the build passes,
+// and the gap is simply gone. That exact mistake shipped five collapsed
+// margins to this stylesheet before anyone looked at the page.
+//
+// The spacing scale deliberately skips steps (1,2,3,4,6,8,12,16), which makes
+// inventing `--space-5` an easy and completely silent error.
+//
+// A reference is allowed if the token package defines it, or the same file
+// does, or the `var()` supplies a fallback.
+// ---------------------------------------------------------------------------
+{
+  const tokenFiles = tracked.filter((f) => f.startsWith('packages/tokens/') && f.endsWith('.css'));
+  const defined = new Set();
+  for (const file of tokenFiles) {
+    for (const [, name] of (read(file) ?? '').matchAll(/(--[A-Za-z0-9-]+)\s*:/g)) defined.add(name);
+  }
+
+  const consumers = tracked.filter(
+    (f) => f.endsWith('.css') && !f.startsWith('packages/tokens/'),
+  );
+  for (const file of consumers) {
+    const css = read(file) ?? '';
+    const local = new Set(
+      [...css.matchAll(/(--[A-Za-z0-9-]+)\s*:/g)].map(([, name]) => name),
+    );
+    const seen = new Set();
+    for (const match of css.matchAll(/var\(\s*(--[A-Za-z0-9-]+)\s*([,)])/g)) {
+      const [, name, next] = match;
+      if (next === ',') continue; // has a fallback
+      if (defined.has(name) || local.has(name) || seen.has(name)) continue;
+      seen.add(name);
+      const line = css.slice(0, match.index).split('\n').length;
+      fail('tokens', file, line, `var(${name}) is not defined — it will silently compute to the initial value`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 6. Rendered text, for the whitespace Astro eats.
 //
 // Astro drops the newline between a line of text and an expression on the next

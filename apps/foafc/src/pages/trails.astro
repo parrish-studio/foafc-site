@@ -21,6 +21,15 @@ const system = parseTrailSystem(trailsData);
 const trails = sortTrailsByLength(system.trails);
 const summary = summarizeTrails(trails);
 const classicOnly = trails.filter((trail) => !trail.skateSkiing);
+
+/*
+ * Supporters read as a sentence, not a data dump. A plain `join(' and ')` was
+ * fine for two and breaks at three ("A and B and C"), which is exactly what
+ * happened when the Recreation Trail Program was added. Intl handles any
+ * count, in the site's own English.
+ */
+const listFormatter = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' });
+const formatList = (items: readonly string[]): string => listFormatter.format(items);
 ---
 
 <BaseLayout
@@ -48,7 +57,7 @@ const classicOnly = trails.filter((trail) => !trail.skateSkiing);
         <span class="fact-list__value">{formatMiles(summary.totalMiles)}</span>
       </li>
       <li>
-        <span class="fact-list__label">In kilometres</span>
+        <span class="fact-list__label">In kilometers</span>
         <span class="fact-list__value">{formatKm(summary.totalKm)}</span>
       </li>
       <li>
@@ -60,8 +69,8 @@ const classicOnly = trails.filter((trail) => !trail.skateSkiing);
     {
       system.system.mapPdf && (
         <p>
-          <a class="button" href={system.system.mapPdf} rel="noopener">
-            View winter trail map
+          <a class="button" href={system.system.mapPdf} target="_blank" rel="noopener noreferrer">
+            View winter trail map<span class="visually-hidden"> (opens in a new tab)</span>
           </a>
         </p>
       )
@@ -90,14 +99,18 @@ const classicOnly = trails.filter((trail) => !trail.skateSkiing);
             )
           }
           {
-            system.system.funders && system.system.funders.length > 0 && (
+            system.system.supporters && system.system.supporters.length > 0 && (
               <>
-                <dt>Funded by</dt>
-                <dd>{system.system.funders.join(' and ')}</dd>
+                <dt>Supported by</dt>
+                <dd>{formatList(system.system.supporters)}</dd>
               </>
             )
           }
         </dl>
+        <p class="trail-info__note">
+          Donors fund our operation; volunteers make the magic happen. Please support our
+          mission by <a href="/donate/">giving</a>, or by joining us on a volunteer day.
+        </p>
       </section>
 
       <section class="trail-info__card">

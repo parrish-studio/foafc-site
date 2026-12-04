@@ -92,24 +92,30 @@ Record each decision as an ADR in `docs/decisions/`.
 ## Known data issues
 
 - **It is always "A Fierce Chase" — capital A. Never lowercase it.** The "A" is an
-  initial: the trails are named for John and Sue Chase's son, whose first initial is A.
-  So the organisation is "Friends of A Fierce Chase" and the trail system is "A Fierce
-  Chase". It reads like a typo and will keep getting "corrected"; it is not one.
+  initial: the trails are named for John and Sue Chase's son, **Aquila Fierce
+  Chase**, so the organisation is "Friends of A Fierce Chase" and the trail
+  system is "A Fierce Chase". It reads like a typo and will keep getting
+  "corrected"; it is not one.
+  **John's own 2018 account names the son** — "The Legend of A Fierce Chase",
+  now published on the About page and transcribed in
+  `docs/source/john-chase-website-requests-2026-11.md`. That is the first
+  source that explains *why* the A is capital rather than merely asserting it.
   **The logo artwork agrees**: the circular badge reads "A FIERCE CHASE". It is the
   Canva prototype's text and the logo usage guide's prose that lowercase it, and those
   two are wrong on this point — do not use them as authority for the casing.
 
-- Day pass **$20** and season pass **$150** — both confirmed verbally by the
-  board, 2026-11-01. The prototype's $10 day pass is wrong. A **Family pass**
-  exists but its amount has never been recorded anywhere; it is deliberately
-  absent from the site rather than guessed, and is the one open pricing
-  question. Present all passes as **suggested donations**, never as purchases
-  (ADR 0004).
-- **The trail history timeline is invented.** Three of the four entries in
-  `apps/foafc/src/data/board.ts` were written to give the page a shape; only
-  the 2024 501(c)(3) entry is real. John Chase's own bio dates the trails to
-  **1999**, which is the first hard founding date anyone has given and
-  contradicts the placeholder 2012. Confirm with him before rewriting it.
+- ~~Pricing~~ — **resolved.** Day **$20** and season **$150** confirmed by the
+  board 2026-11-01; **Family $350** confirmed by John Chase, 2026-11-16. The
+  prototype's $10 day pass is wrong. All three are in
+  `apps/foafc/src/data/org.ts`. Present every pass as a **suggested donation**,
+  never a purchase (ADR 0004).
+- ~~The trail history timeline is invented~~ — **resolved 2026-12-03.** John
+  Chase supplied the real history by email on 2026-11-16: fourteen entries from
+  the 1999 opening to the 2026 trail maps, now in
+  `apps/foafc/src/data/board.ts`. Two things to know: the 501(c)(3) entry
+  (March 20, 2024) was added by us because John's list omits it, and the 2018
+  entry names **Eileen McKinnon** as a donor — a private individual on a public
+  page, so confirm she is content to be named.
 - Wolf Chase Loop km figure in the source looks wrong; see `packages/module-trails/data/trails.json`.
 - ~~Heading typeface~~ — **resolved 2026-10-11.** The prototype uses **Fraunces** bold
   (serif) for headings and **Libre Franklin** for body, not Archivo Black / Source Sans 3.

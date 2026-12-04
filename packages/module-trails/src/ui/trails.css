@@ -110,8 +110,14 @@
 
 /* ---------- Rules and safety ---------- */
 
+/*
+ * The top margin is deliberate, not a UA leftover. A host that resets heading
+ * margins — as this one does — otherwise leaves the first bullet sitting
+ * directly against the heading. Bottom stays flush so the host controls the
+ * gap to whatever follows.
+ */
 .ps-trail-rules__list {
-  margin: 0;
+  margin: var(--space-4) 0 0;
   padding-inline-start: var(--space-6);
 }
 

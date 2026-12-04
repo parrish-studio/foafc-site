@@ -1,6 +1,15 @@
 ---
+import { formatEventDate, pastEvents, upcomingEvents } from '../data/events';
 import { SOCIAL } from '../data/org';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+/*
+ * Events come from a hand-maintained file for now — a documented, temporary
+ * exception to ADR 0005. See the header of `data/events.ts` for why, and for
+ * the condition under which this page goes back to rendering a Meta feed.
+ */
+const upcoming = upcomingEvents();
+const past = pastEvents();
 ---
 
 <BaseLayout
@@ -18,20 +27,57 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <section>
       <h2>Upcoming events</h2>
-      {/*
-        Deliberately empty. Facebook is the source of truth for events and the
-        sync is not built yet, so there is nothing to list and nothing worth
-        inventing. This section is where synced events will render; see the
-        note in the README about what this page is waiting on.
-      */}
-      <div class="empty-state">
-        <p>No events are listed yet.</p>
-        <p>
-          Events are announced on Facebook first. Until this page is connected to that
-          feed, see <a href={SOCIAL[0].href} rel="noopener">our Facebook page</a> for
-          what is coming up.
-        </p>
-      </div>
+      {
+        upcoming.length > 0 ? (
+          <ul class="events">
+            {upcoming.map((event) => (
+              <li class="events__item">
+                <p class="events__date">
+                  <time datetime={event.date}>{formatEventDate(event.date)}</time>
+                </p>
+                <h3 class="events__name">{event.name}</h3>
+                {event.description && <p class="events__copy">{event.description}</p>}
+                {event.host && <p class="events__host">Hosted by {event.host}</p>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="empty-state">
+            <p>Nothing is on the calendar just now.</p>
+            <p>
+              Events are announced on Facebook first. See{' '}
+              <a href={SOCIAL[0].href} target="_blank" rel="noopener noreferrer">
+                our Facebook page<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>{' '}
+              for anything newer than this page.
+            </p>
+          </div>
+        )
+      }
+      <p class="events__footnote">
+        Events are announced on <a href={SOCIAL[0].href} target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a> first, so
+        that is the place to check for late changes and cancellations.
+      </p>
     </section>
+
+    {
+      past.length > 0 && (
+        <section>
+          <h2>Recently held</h2>
+          <ul class="events events--past">
+            {past.map((event) => (
+              <li class="events__item">
+                <p class="events__date">
+                  <time datetime={event.date}>{formatEventDate(event.date)}</time>
+                </p>
+                <h3 class="events__name">{event.name}</h3>
+                {event.description && <p class="events__copy">{event.description}</p>}
+                {event.host && <p class="events__host">Hosted by {event.host}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </div>
 </BaseLayout>

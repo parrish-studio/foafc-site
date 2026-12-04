@@ -42,8 +42,12 @@ export interface TrailSystemMeta {
   mapPdf?: string;
   /** How to reach the trailhead, e.g. "Off Elliottsville Rd near Mathews Rd". */
   access?: string;
-  /** Organisations that funded the trail system. */
-  funders?: string[];
+  /**
+   * Organisations that support the trail system — grant-makers, funds and
+   * programmes. Named `supporters` rather than `funders` because support is
+   * not always money: equipment, materials and in-kind work belong here too.
+   */
+  supporters?: string[];
 }
 
 export interface TrailSystem {
