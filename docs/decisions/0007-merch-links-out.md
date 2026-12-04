@@ -123,3 +123,54 @@ that matters.
   friendsofafiercechase@gmail.com password.
 - Whoever relaunches the store should fix the capital A: the campaign page
   reads "Friends of a Fierce Chase".
+
+---
+
+## Amendment, 2026-12-04 — a campaign link is allowed, if it expires
+
+**The decision above is overridden for the Christmas campaign, on one
+condition.**
+
+The board wants the merch link live for the holidays rather than waiting for
+Bonfire to be switched to a permanent store. Megan Anderson opened a Christmas
+drop on 2026-11-27, and a campaign is what exists.
+
+### What changes
+
+A **time-boxed campaign may be linked**, where the original decision allowed
+only an on-demand store.
+
+### The condition
+
+**The link must remove itself when the campaign closes.** The objection in the
+original decision was never to campaigns as such — it was to a nav item that
+goes dead on a date nobody remembers. A link that disappears on a date the
+code knows answers that objection rather than ignoring it.
+
+So a campaign cannot be configured without its closing date, and this is
+enforced in two places:
+
+1. `apps/foafc/src/data/merch.ts` requires `endsOn`, and the link is not
+   rendered past it.
+2. `scripts/verify.mjs` fails the build on a campaign with a missing,
+   malformed or already-past `endsOn`.
+
+Build-time removal alone is not enough on a static site: a page built before
+the campaign closed and not rebuilt since would still carry the link. The
+layout therefore also writes `data-merch-expires` onto the link and removes it
+in the browser. Both halves are required.
+
+### Still blocked
+
+Nothing is linked yet. The new campaign's **URL and closing date** are both
+unknown and have to come from whoever runs the Bonfire account. The old
+campaign at `bonfire.com/friends-of-fierce-chase-merch` is a different
+campaign that ended on 15 January 2026 and still says so on the page — it must
+not be reused as a stand-in.
+
+`MERCH_CAMPAIGN` stays `null` until both are known, and no link renders.
+
+### What has not changed
+
+A permanent on-demand store is still the better answer, and still the thing to
+ask Bonfire for. This amendment buys one season, not a policy.

@@ -59,18 +59,30 @@ list.
   prototype, so changing it is a brand decision. The clean fix is a
   `--color-action-on-dark` token used only on dark surfaces.
 
-### New open item — Bonfire conflicts with ADR 0007
+### Bonfire — resolved 2026-12-04, blocked on Megan
 
-The email tells John "we can link to the temporary store short term." ADR 0007
-says the opposite: link only to an on-demand store, never a time-boxed
-campaign, precisely so the nav cannot go dead on a date nobody remembers.
+The board chose to link the Christmas campaign rather than wait for a
+permanent store, **on the condition that the link removes itself when the
+campaign closes**. ADR 0007 is amended accordingly; the mechanism is built and
+enforced by `verify.mjs`.
 
-Megan's Christmas drop *is* a campaign. Linking it means a nav item that stops
-working in January, during the first weeks of the new site's life.
+**Nothing is linked yet, and it cannot be.** Two things are needed from
+whoever runs the Bonfire account (Megan Anderson):
 
-**Resolve before the link ships**, either by amending ADR 0007 with the reason
-for accepting a dead link and a date to remove it, or by holding the link
-until Bonfire is switched to a permanent store. Do not quietly do neither.
+1. The new campaign's **URL**.
+2. Its **closing date**.
+
+Neither is discoverable. The public org page only offers to start a fundraiser,
+and the old URL `bonfire.com/friends-of-fierce-chase-merch` is a *different*
+campaign that ended 15 January 2026 and still says so — do not reuse it as a
+stand-in. The org page does show $294 raised against the $269 recorded in
+ADR 0007, so the new drop exists; it is just not public from there.
+
+When both arrive it is a two-field edit in `apps/foafc/src/data/merch.ts`.
+`MERCH_CAMPAIGN` stays `null` until then and no link renders.
+
+**This has not been asked yet.** The 2026-12-03 email told John the question
+would go to Megan but did not ask her. Send it.
 
 ### Three bugs worth remembering
 

@@ -7,6 +7,7 @@ import logoSrc from '../assets/brand/FOAFC_Gold_Icon_Logo.png';
 // Self-hosted so the site makes no third-party font request.
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/libre-franklin';
+import { activeMerchCampaign } from '../data/merch';
 import { SOCIAL, TRAILHEAD } from '../data/org';
 import { isProductionHost } from '../site';
 import '../styles/global.css';
@@ -40,6 +41,13 @@ const navItems = [
   { href: '/blog/', label: 'Blog' },
   { href: '/events/', label: 'Events' },
 ];
+
+/*
+ * Merch is a campaign with a closing date, not a permanent store, so the link
+ * has to be able to disappear. See data/merch.ts and the amendment to
+ * ADR 0007. Null until the board supplies a URL and an end date.
+ */
+const merch = activeMerchCampaign();
 
 const currentPath = Astro.url.pathname;
 const isCurrent = (href: string) =>
@@ -118,6 +126,22 @@ const shareImageUrl = new URL(shareImage.src, Astro.site).href;
                 </li>
               ))
             }
+            {
+              merch && (
+                <li>
+                  {/*
+                    `data-merch-expires` is not decoration. The check above runs
+                    at build time, so a site that has not been rebuilt since the
+                    campaign closed would still show this. The script at the end
+                    of the body reads this date and removes the link in the
+                    browser.
+                  */}
+                  <a href={merch.href} data-merch-expires={merch.endsOn} target="_blank" rel="noopener noreferrer">
+                    {merch.label}<span class="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              )
+            }
             <li>
               <a class="button button--small" href="/donate/">Donate</a>
             </li>
@@ -167,5 +191,32 @@ const shareImageUrl = new URL(shareImage.src, Astro.site).href;
         <p>© {year} Friends of A Fierce Chase</p>
       </div>
     </footer>
+
+    {/*
+      The second half of the merch link's expiry, and the half that works on a
+      site nobody has rebuilt. The build-time check in data/merch.ts removes
+      the link from newly built pages; this removes it from a page that was
+      built before the campaign closed and cached since.
+
+      Only runs when such a link exists, so it costs nothing the rest of the
+      time. No framework, no island — four lines of DOM.
+    */}
+    <script is:inline>
+      (function () {
+        var link = document.querySelector('[data-merch-expires]');
+        if (!link) return;
+        // en-CA gives YYYY-MM-DD, which compares correctly as a string.
+        var today = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'America/New_York',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).format(new Date());
+        if (link.getAttribute('data-merch-expires') < today) {
+          var item = link.closest('li') || link;
+          item.remove();
+        }
+      })();
+    </script>
   </body>
 </html>

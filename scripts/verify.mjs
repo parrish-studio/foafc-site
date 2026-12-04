@@ -275,6 +275,62 @@ function eachLine(relative, fn) {
 }
 
 // ---------------------------------------------------------------------------
+// 5d. A merch campaign cannot be published without a closing date.
+//
+// ADR 0007 forbids linking a time-boxed Bonfire campaign, because the link
+// dies on a date nobody remembers. The board overrode that on 2026-12-04 on
+// one condition: the link removes itself when the campaign closes.
+//
+// That condition is only real if the date is actually there. This fails the
+// build on a campaign with a missing, malformed or already-past `endsOn`,
+// because each of those ships exactly the dead link the ADR was written to
+// prevent.
+// ---------------------------------------------------------------------------
+{
+  const merch = read('apps/foafc/src/data/merch.ts');
+  if (merch) {
+    const assignment = merch.match(
+      /export const MERCH_CAMPAIGN[^=]*=\s*([\s\S]*?);\n/,
+    )?.[1]?.trim();
+
+    if (assignment && assignment !== 'null') {
+      const endsOn = assignment.match(/endsOn:\s*'([^']*)'/)?.[1];
+      const href = assignment.match(/href:\s*'([^']*)'/)?.[1];
+      const where = 'apps/foafc/src/data/merch.ts';
+
+      if (!href) {
+        fail('merch', where, null, 'a campaign is configured with no href');
+      }
+      if (!endsOn) {
+        fail(
+          'merch',
+          where,
+          null,
+          'a campaign is configured with no endsOn — ADR 0007 allows a campaign link only if it expires',
+        );
+      } else if (!/^\d{4}-\d{2}-\d{2}$/.test(endsOn)) {
+        fail('merch', where, null, `endsOn must be YYYY-MM-DD, got "${endsOn}"`);
+      } else {
+        const today = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'America/New_York',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).format(new Date());
+        if (endsOn < today) {
+          fail(
+            'merch',
+            where,
+            null,
+            `the campaign closed on ${endsOn} — remove it rather than shipping a dead link`,
+          );
+        }
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 5a. Every custom property referenced actually exists.
 //
 // `margin-top: var(--space-5)` is not an error. CSS treats an undefined
