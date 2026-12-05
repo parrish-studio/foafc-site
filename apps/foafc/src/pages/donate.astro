@@ -2,6 +2,8 @@
 import { BRIDGE_APPEAL, TRAIL_SIGNS } from '../data/appeal';
 import { GIVING_METHODS } from '../data/giving';
 import { ORG, SOCIAL, SUGGESTED_DONATIONS } from '../data/org';
+import { Image } from 'astro:assets';
+import bridgeOld from '../assets/photos/bridge-old.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 /*
@@ -70,6 +72,16 @@ function logoUrlFor(file: string): string | undefined {
         donation between now and then goes toward that, and every dollar of it unlocks
         roughly ten more.
       </p>
+      <figure class="appeal__figure">
+        <Image
+          src={bridgeOld}
+          alt="One of the old plank bridges over Monson Stream, its boards weathered and uneven under snow"
+          widths={[480, 960]}
+          sizes="(min-width: 44rem) 50vw, 100vw"
+          loading="lazy"
+        />
+        <figcaption>One of the crossings the grant replaces.</figcaption>
+      </figure>
     </section>
 
     <section>

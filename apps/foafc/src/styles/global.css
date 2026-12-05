@@ -1528,6 +1528,86 @@ a:hover {
   min-height: 44px;
 }
 
+/* ---------- Donate: the current appeal ---------- */
+
+/*
+ * Half width on anything wider than a phone. A photograph of a worn-out
+ * bridge is evidence, not decoration — it wants to sit beside the paragraph
+ * asking for money, not dominate the page above it.
+ */
+.appeal__figure {
+  margin: var(--space-6) 0 0;
+  max-width: 32rem;
+}
+
+.appeal__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.appeal__figure figcaption {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Trail detail: gallery ---------- */
+
+.trail-detail__badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.gallery {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery__item {
+  position: relative;
+  border-radius: var(--radius-md);
+  /* Clips the image's own corners without a second rounded element. */
+  overflow: hidden;
+  background-color: var(--color-surface-muted);
+}
+
+.gallery__image {
+  display: block;
+  width: 100%;
+  /*
+   * A fixed ratio so a column of portrait and landscape photographs does not
+   * stagger. 4:3 suits a phone camera held either way without cutting much.
+   */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/*
+ * The season sits on the picture rather than beneath it, so the grid stays an
+ * even run of images. Dark scrim because these are photographs and a label
+ * has to survive a bright sky behind it.
+ */
+.gallery__season {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: var(--space-1) var(--space-3);
+  border-top-right-radius: var(--radius-sm);
+  background-color: rgb(28 28 22 / 0.78);
+  color: var(--color-text-inverse);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
 /* ---------- Blog: featured post and list ---------- */
 
 .featured {

@@ -1,0 +1,124 @@
+---
+import {
+  difficultyLabel,
+  formatKm,
+  formatMiles,
+  parseTrailSystem,
+  type Trail,
+} from '@parrish-studio/module-trails';
+import trailsData from '@parrish-studio/module-trails/data/trails.json';
+import { DifficultyBadge } from '@parrish-studio/module-trails/ui';
+import '@parrish-studio/module-trails/ui/trails.css';
+import { Image } from 'astro:assets';
+import { photosForTrail, SEASON_LABEL, seasonsForTrail } from '../../data/trail-photos';
+import { ORG } from '../../data/org';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+/*
+ * A page per trail, which is what John Chase asked for: somewhere the
+ * photographs of a particular trail can live, summer and winter.
+ *
+ * Generated from the same trails.json the index uses, so a trail cannot exist
+ * on one page and not the other.
+ */
+export function getStaticPaths() {
+  const system = parseTrailSystem(trailsData);
+  return system.trails.map((trail) => ({
+    params: { slug: trail.id },
+    props: { trail, systemName: system.system.name, location: system.system.location },
+  }));
+}
+
+interface Props {
+  trail: Trail;
+  systemName: string;
+  location: string;
+}
+
+const { trail, systemName, location } = Astro.props;
+const photos = photosForTrail(trail.id);
+const seasons = seasonsForTrail(trail.id);
+---
+
+<BaseLayout
+  title={trail.name}
+  description={`${trail.name} at ${systemName} in ${location}: ${formatMiles(trail.miles)}, ${difficultyLabel(trail.difficulty)}.${trail.description ? ` ${trail.description}` : ''}`}
+>
+  <div class="container page stack">
+    <div class="page-header">
+      <p class="eyebrow">
+        <a class="back-link" href="/trails/">← All trails</a>
+      </p>
+      <h1>{trail.name}</h1>
+      {trail.description && <p class="page-header__lede">{trail.description}</p>}
+    </div>
+
+    <ul class="fact-list">
+      <li>
+        <span class="fact-list__label">Length</span>
+        <span class="fact-list__value">{formatMiles(trail.miles)}</span>
+      </li>
+      <li>
+        <span class="fact-list__label">In kilometers</span>
+        <span class="fact-list__value">{formatKm(trail.km)}</span>
+      </li>
+      <li>
+        <span class="fact-list__label">Difficulty</span>
+        <span class="fact-list__value">{difficultyLabel(trail.difficulty)}</span>
+      </li>
+      <li>
+        <span class="fact-list__label">Skate skiing</span>
+        <span class="fact-list__value">{trail.skateSkiing ? 'Allowed' : 'Classic only'}</span>
+      </li>
+    </ul>
+
+    <p class="trail-detail__badge">
+      <DifficultyBadge difficulty={trail.difficulty} />
+      {trail.oneWay && <span class="ps-trail-pill">Travelled one way</span>}
+      {trail.notes && <span class="ps-trail-pill">{trail.notes}</span>}
+    </p>
+
+    {
+      photos.length > 0 ? (
+        <section>
+          <h2>On the trail</h2>
+          <p class="note">
+            {seasons.map((s) => SEASON_LABEL[s]).join(' and ')} on {trail.name}. Photographs by
+            John Chase.
+          </p>
+          <ul class="gallery">
+            {photos.map((photo) => (
+              <li class="gallery__item">
+                <Image
+                  class="gallery__image"
+                  src={photo.src}
+                  alt={photo.alt}
+                  widths={[400, 800]}
+                  sizes="(min-width: 44rem) 33vw, 100vw"
+                  loading="lazy"
+                />
+                <span class="gallery__season">{SEASON_LABEL[photo.season]}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <section>
+          <h2>On the trail</h2>
+          <div class="empty-state">
+            <p>No photographs of this trail yet.</p>
+          </div>
+        </section>
+      )
+    }
+
+    <section>
+      <h2>Before you go</h2>
+      <p>
+        {trail.name} is one of {ORG.shortName}'s trails in {location}. Conditions change
+        quickly in winter — check the trail report before setting out, and see the{' '}
+        <a href="/trails/">trail map and etiquette</a> for the whole system.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

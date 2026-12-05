@@ -78,7 +78,11 @@ const formatList = (items: readonly string[]): string => listFormatter.format(it
 
     <TrailheadMap />
 
-    <TrailGrid trails={trails} caption="Every trail, longest first" />
+    <TrailGrid
+      trails={trails}
+      caption="Every trail, longest first"
+      hrefFor={(trail) => `/trails/${trail.id}/`}
+    />
 
     <TrailRules rules={system.rules} />
 
