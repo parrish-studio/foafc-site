@@ -250,7 +250,7 @@ a:hover {
 }
 
 .hero .eyebrow {
-  color: var(--color-action);
+  color: var(--color-action-on-dark);
 }
 
 .site-footer__title {
@@ -288,7 +288,7 @@ a:hover {
 .site-nav a:not(.button):hover,
 .site-nav a:not(.button):focus-visible,
 .site-nav a:not(.button)[aria-current='page'] {
-  color: var(--color-action);
+  color: var(--color-action-on-dark);
 }
 
 /* ---------- Footer ---------- */
@@ -1123,7 +1123,7 @@ a:hover {
 }
 
 .donate-band .eyebrow {
-  color: var(--color-action);
+  color: var(--color-action-on-dark);
 }
 
 .donate-band > * + * {

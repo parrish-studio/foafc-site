@@ -38,6 +38,19 @@
    * actually read the prototype, so those values are superseded.
    */
   --color-amber-500: #c19434;
+  /*
+   * The same gold, lightened just enough to be legible ON forest green.
+   * Hue and saturation are the prototype's exactly; only lightness moves,
+   * 48.0% to 54.5%.
+   *
+   * This is the mirror of --color-forest-950 above. That one fixed dark text
+   * on a gold fill; this fixes gold text on a dark fill, which was 3.98:1 —
+   * the same failing pair, the other way round. 4.73:1 here.
+   *
+   * It is NOT a second brand gold. Gold on cream, and every gold fill, still
+   * uses amber-500. Use this only where gold sits on a dark surface.
+   */
+  --color-amber-400: #cea348;
   --color-cream-50: #f0ebe1;
 
   --color-sage-200: #c5cfc0;   /* confirmed — read from the Canva Code prototype */
@@ -95,6 +108,8 @@
   --color-brand: var(--color-forest-900);
   --color-action: var(--color-amber-500);
   --color-action-text: var(--color-forest-950);
+  /* Gold as TEXT on a dark surface — the header, the hero, the donate band. */
+  --color-action-on-dark: var(--color-amber-400);
   --color-accent-warm: var(--color-brown-700);
 
   /* Difficulty ratings. Always paired with a shape and a word, never colour alone. */
