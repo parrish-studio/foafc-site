@@ -91,8 +91,13 @@ const formatList = (items: readonly string[]): string => listFormatter.format(it
       page carries a card that lands here, where someone planning a visit is
       already reading about the trailhead and parking.
     */}
+    {/*
+      John asked for ski and snowshoe hire "on the opening page"; the home
+      page carries a card that lands here, where someone planning a visit is
+      already reading about the trailhead and parking.
+    */}
     <section class="gear" id="borrowing-gear">
-      <div class="gear__head">
+      <div class="gear__grid">
         {/*
           The library's own logo, used to identify their service — the same
           footing as the payment marks on the Donate page. It is their
@@ -107,14 +112,13 @@ const formatList = (items: readonly string[]): string => listFormatter.format(it
           sizes="8rem"
           loading="lazy"
         />
-        <div>
+
+        <div class="gear__head">
           <h2>Borrowing skis and snowshoes</h2>
           <p class="gear__summary">{GEAR_LENDER.summary}</p>
         </div>
-      </div>
 
-      <div class="gear__detail">
-        <div>
+        <div class="gear__col gear__col--hours">
           <h3>{GEAR_LENDER.hoursLabel}</h3>
           <dl class="gear__hours">
             {
@@ -127,28 +131,32 @@ const formatList = (items: readonly string[]): string => listFormatter.format(it
             }
           </dl>
         </div>
-        <div>
+
+        <div class="gear__col gear__col--where">
           <h3>{GEAR_LENDER.name}</h3>
           <address class="gear__address">
             {GEAR_LENDER.address.map((line) => <span>{line}</span>)}
             <span>{GEAR_LENDER.phone}</span>
           </address>
         </div>
-      </div>
 
-      <p class="gear__links">
-        <a
-          class="button button--small"
-          href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(GEAR_LENDER.mapQuery)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Directions<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-        <a href={GEAR_LENDER.gearPage ?? GEAR_LENDER.website} target="_blank" rel="noopener noreferrer">
-          The library's gear list<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </p>
+        <div class="gear__col gear__col--go">
+          <h3>Before you borrow</h3>
+          <p class="gear__links">
+            <a
+              class="button button--small"
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(GEAR_LENDER.mapQuery)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Directions<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a href={GEAR_LENDER.gearPage ?? GEAR_LENDER.website} target="_blank" rel="noopener noreferrer">
+              The library's gear list<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </p>
+        </div>
+      </div>
 
       <p class="gear__note">
         The gear is the library's, not ours — call or email them for what is available and how

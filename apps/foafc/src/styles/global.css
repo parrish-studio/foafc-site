@@ -1565,51 +1565,74 @@ a:hover {
   background-color: var(--color-surface);
 }
 
-/* Logo and heading sit on one line; the logo is the interest. */
-.gear__head {
-  display: flex;
-  align-items: flex-start;
+/*
+ * One grid for the whole card.
+ *
+ * It was two stacked blocks: a logo-plus-heading row, then a two-column
+ * detail row. On a wide screen that left the right-hand half of the card
+ * empty and a tall gap under the logo, because the logo is portrait and far
+ * taller than the two lines of summary beside it.
+ *
+ * Now the logo spans both rows — so nothing sits in dead space beneath it —
+ * and the three content columns share the full width instead of crowding
+ * into the left half.
+ */
+.gear__grid {
+  display: grid;
   gap: var(--space-6);
 }
 
+@media (min-width: 52rem) {
+  .gear__grid {
+    grid-template-columns: 8rem repeat(3, 1fr);
+    grid-template-areas:
+      'logo head  head  head'
+      'logo hours where go';
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .gear__logo {
+    grid-area: logo;
+  }
+  .gear__head {
+    grid-area: head;
+  }
+  .gear__col--hours {
+    grid-area: hours;
+  }
+  .gear__col--where {
+    grid-area: where;
+  }
+  .gear__col--go {
+    grid-area: go;
+  }
+}
+
 .gear__logo {
-  flex: 0 0 auto;
-  width: 7rem;
+  width: 8rem;
   height: auto;
 }
 
 .gear__summary {
   margin-top: var(--space-2);
-  max-width: 48ch;
+  max-width: 60ch;
 }
 
-.gear__detail {
-  display: grid;
-  gap: var(--space-6);
-  margin-top: var(--space-6);
-}
-
-@media (min-width: 40rem) {
-  .gear__detail {
-    grid-template-columns: auto 1fr;
-    gap: var(--space-8);
-  }
-}
-
-.gear__detail h3 {
+.gear__col h3 {
   font-size: var(--text-base);
 }
 
 /*
- * Hours as a two-column grid rather than inline-block definitions. The
- * previous version faked the columns with a min-width on the term and a
- * generated block after the definition, which is why the rows sat unevenly.
+ * Hours as a real two-column grid. The first version faked it with a
+ * min-width on each term and a generated block after each definition, which
+ * is why the rows never lined up.
  */
 .gear__hours {
   display: grid;
   grid-template-columns: auto auto;
   justify-content: start;
-  gap: var(--space-2) var(--space-6);
+  gap: var(--space-2) var(--space-4);
   margin: var(--space-3) 0 0;
 }
 
@@ -1634,12 +1657,12 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-6);
-  margin-top: var(--space-6);
+  gap: var(--space-4);
+  margin-top: var(--space-3);
 }
 
 .gear__note {
-  margin-top: var(--space-4);
+  margin-top: var(--space-6);
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
