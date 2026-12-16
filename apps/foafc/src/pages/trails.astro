@@ -12,6 +12,8 @@ import {
 import trailsData from '@parrish-studio/module-trails/data/trails.json';
 import { TrailGrid, TrailRules, TrailSafetyNotice } from '@parrish-studio/module-trails/ui';
 import '@parrish-studio/module-trails/ui/trails.css';
+import { Image } from 'astro:assets';
+import gearLogo from '../assets/partners/monson-gear-library.png';
 import { GEAR_LENDER } from '../data/gear';
 import TrailheadMap from '../components/TrailheadMap.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -84,13 +86,37 @@ const formatList = (items: readonly string[]): string => listFormatter.format(it
       the trailhead and parking, because this is the page someone reads while
       planning a visit. Easy to move if the board wants it on the home page.
     */}
+    {/*
+      John asked for ski and snowshoe hire "on the opening page"; the home
+      page carries a card that lands here, where someone planning a visit is
+      already reading about the trailhead and parking.
+    */}
     <section class="gear" id="borrowing-gear">
-      <h2>Borrowing skis and snowshoes</h2>
-      <p>{GEAR_LENDER.summary}</p>
+      <div class="gear__head">
+        {/*
+          The library's own logo, used to identify their service — the same
+          footing as the payment marks on the Donate page. It is their
+          trademark, not ours, and is not covered by this repository's
+          licence. Do not recolour or crop it.
+        */}
+        <Image
+          class="gear__logo"
+          src={gearLogo}
+          alt="Monson Public Library Outdoor Gear Library"
+          widths={[160, 320]}
+          sizes="8rem"
+          loading="lazy"
+        />
+        <div>
+          <h2>Borrowing skis and snowshoes</h2>
+          <p class="gear__summary">{GEAR_LENDER.summary}</p>
+        </div>
+      </div>
+
       <div class="gear__detail">
         <div>
           <h3>{GEAR_LENDER.hoursLabel}</h3>
-          <dl class="definitions">
+          <dl class="gear__hours">
             {
               GEAR_LENDER.hours.map((slot) => (
                 <>
@@ -103,26 +129,28 @@ const formatList = (items: readonly string[]): string => listFormatter.format(it
         </div>
         <div>
           <h3>{GEAR_LENDER.name}</h3>
-          <address class="address">
+          <address class="gear__address">
             {GEAR_LENDER.address.map((line) => <span>{line}</span>)}
             <span>{GEAR_LENDER.phone}</span>
           </address>
-          <p class="gear__links">
-            <a
-              class="button button--small"
-              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(GEAR_LENDER.mapQuery)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Directions<span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-            <a href={GEAR_LENDER.gearPage ?? GEAR_LENDER.website} target="_blank" rel="noopener noreferrer">
-              The library's gear list<span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </p>
         </div>
       </div>
-      <p class="note">
+
+      <p class="gear__links">
+        <a
+          class="button button--small"
+          href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(GEAR_LENDER.mapQuery)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Directions<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <a href={GEAR_LENDER.gearPage ?? GEAR_LENDER.website} target="_blank" rel="noopener noreferrer">
+          The library's gear list<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </p>
+
+      <p class="gear__note">
         The gear is the library's, not ours — call or email them for what is available and how
         long you can keep it.
       </p>
