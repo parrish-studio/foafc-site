@@ -36,18 +36,42 @@ export interface MerchCampaign {
   /**
    * The last day the campaign is live, inclusive, as `YYYY-MM-DD` in the
    * trails' own time zone. The link stops rendering after this date.
+   *
+   * OPTIONAL ONLY BECAUSE IT HAD TO BE. See the note on MERCH_CAMPAIGN: the
+   * board chose to ship the link before anyone had read the closing date off
+   * the Bonfire dashboard. Fill this in the moment it is known and the link
+   * protects itself again.
    */
-  endsOn: string;
+  endsOn?: string;
 }
 
 /**
- * The live campaign, or null when there is nothing to link to.
+ * The live campaign.
  *
- * NULL ON PURPOSE. Awaiting the URL and closing date for the Christmas drop
- * Megan Anderson opened on 2026-11-27. Asked 2026-12-03; see
- * `docs/plans/december-launch.md`.
+ * ## `endsOn` IS MISSING, AND THAT IS A KNOWN HOLE
+ *
+ * ADR 0007 allows a campaign link only if it expires by itself, because a
+ * campaign ends and the link then points at a page reading "this campaign has
+ * ended". The second amendment, 2026-12-16, relaxes that: the board chose to
+ * ship the link for the launch rather than wait.
+ *
+ * Bonfire does not publish the closing date on the public campaign page — it
+ * was checked — so the date has to be read off the dashboard by whoever runs
+ * the account. Until it is here:
+ *
+ *   - nothing removes this link, in the browser or at build time;
+ *   - `verify` reports it as an unguarded link rather than failing, so the
+ *     hole is visible on every run instead of being forgotten;
+ *   - **this is a Christmas drop.** Print-on-demand drops close well before
+ *     the 25th to make delivery, so it may well close within days of launch.
+ *
+ * Adding the date is a one-line change and needs no code.
  */
-export const MERCH_CAMPAIGN: MerchCampaign | null = null;
+export const MERCH_CAMPAIGN: MerchCampaign | null = {
+  label: 'Shop',
+  href: 'https://www.bonfire.com/friends-of-a-fierce-chase/',
+  // endsOn: 'YYYY-MM-DD',  <- the moment the board supplies it.
+};
 
 /** `YYYY-MM-DD` for a moment, in the trails' time zone rather than UTC. */
 function isoDateInTrailTimeZone(when: Date): string {
@@ -69,5 +93,7 @@ function isoDateInTrailTimeZone(when: Date): string {
  */
 export function activeMerchCampaign(now: Date = new Date()): MerchCampaign | null {
   if (!MERCH_CAMPAIGN) return null;
+  // No date means nothing can judge it stale, so it renders. That is the hole.
+  if (!MERCH_CAMPAIGN.endsOn) return MERCH_CAMPAIGN;
   return MERCH_CAMPAIGN.endsOn >= isoDateInTrailTimeZone(now) ? MERCH_CAMPAIGN : null;
 }

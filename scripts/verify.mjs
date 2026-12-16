@@ -294,19 +294,27 @@ function eachLine(relative, fn) {
     )?.[1]?.trim();
 
     if (assignment && assignment !== 'null') {
-      const endsOn = assignment.match(/endsOn:\s*'([^']*)'/)?.[1];
-      const href = assignment.match(/href:\s*'([^']*)'/)?.[1];
+      /*
+       * Strip comments first. A commented-out `// endsOn: 'YYYY-MM-DD'`
+       * placeholder is exactly the shape of a real value, and reading it as
+       * one reports a malformed date that nobody wrote.
+       */
+      const live = assignment
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/(^|\s)\/\/[^\n]*/g, '$1');
+      const endsOn = live.match(/endsOn:\s*'([^']*)'/)?.[1];
+      const href = live.match(/href:\s*'([^']*)'/)?.[1];
       const where = 'apps/foafc/src/data/merch.ts';
 
       if (!href) {
         fail('merch', where, null, 'a campaign is configured with no href');
       }
       if (!endsOn) {
-        fail(
-          'merch',
-          where,
-          null,
-          'a campaign is configured with no endsOn — ADR 0007 allows a campaign link only if it expires',
+        // A note, not a failure: the board shipped without the date on
+        // 2026-12-16 (ADR 0007, second amendment). Keep it loud on every run
+        // so it is not quietly forgotten, but do not block the build.
+        notes.push(
+          'merch: the Bonfire link has no endsOn, so nothing removes it when the campaign closes — add the date from the Bonfire dashboard',
         );
       } else if (!/^\d{4}-\d{2}-\d{2}$/.test(endsOn)) {
         fail('merch', where, null, `endsOn must be YYYY-MM-DD, got "${endsOn}"`);

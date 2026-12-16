@@ -95,9 +95,10 @@ export const BOARD: readonly BoardMember[] = [
  *
  *   - The 501(c)(3) determination (March 20, 2024) is NOT in John's list but
  *     is real and documented, so it has been added in date order.
- *   - 2018 names Eileen McKinnon as the donor of the first grooming kit. John
- *     supplied the name for publication, which is ordinary donor recognition,
- *     but it is a private individual on a public page. Confirm before launch.
+ *   - 2018 names Eileen McKinnon as the donor of the first grooming kit.
+ *     Confirmed for publication by John Chase on 2026-12-06: she was his late
+ *     mother, and he is content for her to be named. Leave the entry as it is
+ *     unless the family asks otherwise.
  *
  * The 2004 figure (8.32 miles) independently matches
  * `packages/module-trails/data/trails.json`, which is a useful cross-check on

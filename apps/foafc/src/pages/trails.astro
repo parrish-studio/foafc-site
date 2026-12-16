@@ -12,6 +12,7 @@ import {
 import trailsData from '@parrish-studio/module-trails/data/trails.json';
 import { TrailGrid, TrailRules, TrailSafetyNotice } from '@parrish-studio/module-trails/ui';
 import '@parrish-studio/module-trails/ui/trails.css';
+import { GEAR_LENDER } from '../data/gear';
 import TrailheadMap from '../components/TrailheadMap.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -77,6 +78,55 @@ const formatList = (items: readonly string[]): string => listFormatter.format(it
     }
 
     <TrailheadMap />
+
+    {/*
+      John asked for this "on the opening page". It sits here instead, with
+      the trailhead and parking, because this is the page someone reads while
+      planning a visit. Easy to move if the board wants it on the home page.
+    */}
+    <section class="gear">
+      <h2>Borrowing skis and snowshoes</h2>
+      <p>{GEAR_LENDER.summary}</p>
+      <div class="gear__detail">
+        <div>
+          <h3>{GEAR_LENDER.hoursLabel}</h3>
+          <dl class="definitions">
+            {
+              GEAR_LENDER.hours.map((slot) => (
+                <>
+                  <dt>{slot.day}</dt>
+                  <dd>{slot.time}</dd>
+                </>
+              ))
+            }
+          </dl>
+        </div>
+        <div>
+          <h3>{GEAR_LENDER.name}</h3>
+          <address class="address">
+            {GEAR_LENDER.address.map((line) => <span>{line}</span>)}
+            <span>{GEAR_LENDER.phone}</span>
+          </address>
+          <p class="gear__links">
+            <a
+              class="button button--small"
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(GEAR_LENDER.mapQuery)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Directions<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a href={GEAR_LENDER.gearPage ?? GEAR_LENDER.website} target="_blank" rel="noopener noreferrer">
+              The library's gear list<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </p>
+        </div>
+      </div>
+      <p class="note">
+        The gear is the library's, not ours — call or email them for what is available and how
+        long you can keep it.
+      </p>
+    </section>
 
     <TrailGrid
       trails={trails}

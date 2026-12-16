@@ -174,3 +174,52 @@ not be reused as a stand-in.
 
 A permanent on-demand store is still the better answer, and still the thing to
 ask Bonfire for. This amendment buys one season, not a policy.
+
+---
+
+## Second amendment, 2026-12-16 — shipped without the expiry date
+
+The first amendment allowed a campaign link **on condition it removes itself
+when the campaign closes**. That condition is not met, and the link shipped
+anyway. Recording it plainly so nobody later reads the first amendment and
+assumes the guard is in place.
+
+### What happened
+
+John Chase supplied the campaign URL on 5 December:
+`bonfire.com/friends-of-a-fierce-chase/`. It is live, and it is described on
+Bonfire as a "Christmas merchandise drop".
+
+**Bonfire does not publish the closing date on the public campaign page.** It
+was checked: there is no countdown, no `<time>` element, and nothing in the
+page's structured data. The date exists only in the Bonfire dashboard, which
+needs the account login.
+
+With launch on 21 December, the board chose to ship the link rather than hold
+it until someone read the date off the dashboard.
+
+### The exposure, stated once
+
+Nothing removes this link. When the drop closes, the Shop item in the nav will
+point at a page saying the campaign has ended — the precise failure the
+original decision was written to prevent. A Christmas drop closes early enough
+to print and post before the 25th, so **this may happen within days of
+launch**, possibly before it.
+
+### What holds the line instead
+
+- `endsOn` is optional in `data/merch.ts`, with the hole documented at the
+  point of use rather than only here.
+- `scripts/verify.mjs` prints a note on **every** run naming the missing date.
+  It does not fail the build — that was the board's call — but the absence is
+  visible each time anyone runs the checks.
+- The expiry machinery is built and tested. Supplying the date is a one-line
+  change in `data/merch.ts` and needs no code.
+
+### How this closes
+
+Someone with the Bonfire login reads the campaign's end date and adds it. On
+the board's email list as of 2026-12-16. Failing that, remove the link when the
+drop closes.
+
+A permanent on-demand store remains the right answer and is still unbuilt.

@@ -1553,6 +1553,68 @@ a:hover {
   font-size: var(--text-sm);
 }
 
+/* ---------- Trails: borrowing gear ---------- */
+
+.gear {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.gear__detail {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 44rem) {
+  .gear__detail {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.gear__detail h3 {
+  font-size: var(--text-base);
+}
+
+.gear__detail .definitions {
+  margin-top: var(--space-3);
+}
+
+/* Day and time on one line: a three-row opening-hours table, not prose. */
+.gear__detail .definitions dt {
+  display: inline-block;
+  min-width: 6rem;
+}
+
+.gear__detail .definitions dd {
+  display: inline;
+  margin: 0;
+}
+
+.gear__detail .definitions dd::after {
+  content: '';
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.gear__detail .address {
+  width: auto;
+  margin-top: var(--space-3);
+  border: 0;
+  padding-left: 0;
+  background-color: transparent;
+}
+
+.gear__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
 /* ---------- Trail detail: gallery ---------- */
 
 .trail-detail__badge {

@@ -55,8 +55,12 @@ export const EVENTS: readonly FoafcEvent[] = [
   },
   {
     date: '2027-01-02',
-    name: 'Bill Koch Middle School 5k Cross Country Ski Race',
-    description: 'A 5k race for middle-school-age skiers.',
+    name: 'Bill Koch League Race',
+    // Confirmed by John Chase, 2026-12-06: it is the Bill Koch League, not
+    // "Billy", and it runs under NENSA for kindergarten through 8th grade —
+    // wider than the "middle school" the first listing implied.
+    description: 'A cross-country ski race for skiers in kindergarten through 8th grade.',
+    host: 'New England Nordic Ski Association (NENSA)',
   },
   {
     date: '2027-02-20',
