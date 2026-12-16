@@ -22,7 +22,7 @@ Never put passwords, tokens or recovery codes in this file or anywhere in the re
 | Service | Purpose | Owned by (login) | Admins | Cost | Renewal | Credentials kept at |
 |---|---|---|---|---|---|---|
 | GitHub — `parrish-studio/foafc-site` | Source code | parrish-studio org (Jeneve) | Jeneve | Free | — | — |
-| Wix | Current live site (to be retired) | _confirm_ | _confirm_ | Business plan, prepaid | **March 2028** | _TBD_ |
+| Wix | Current live site (to be retired) **and the domain registration** | _confirm account owner_ | **Jeneve Parrish has access, confirmed 2026-12-16** | Business plan, prepaid | **March 2028** | Jeneve's own login |
 | Domain registrar — friendsofafiercechase.org | Domain | **Tucows Domains Inc. (IANA 69), resold through Wix** — so the Wix login is the domain login | Whoever holds the Wix account | Included with Wix | **Registry expiry 11 March 2029** | With the Wix account |
 | DNS | Points domain at hosting | **Wix** — nameservers are `ns10.wixdns.net` and `ns11.wixdns.net` | Whoever holds the Wix account | — | — | With the Wix account |
 | Vercel (Hobby) | Site hosting and deploys | **Jeneve's personal Vercel account** (interim — see "Open: move hosting to the org") | Jeneve only | Free; non-commercial use only | — | Jeneve's own login |
@@ -53,6 +53,25 @@ registrar Wix resells through, so the domain was bought inside Wix and the Wix
 login *is* the domain login. The outstanding question was never "which
 registrar" — it is **who holds the Wix account**, which is the same row this
 file already had as "confirm". One question, not two.
+
+### Access confirmed, 2026-12-16
+
+**Jeneve can reach Domains → ⋯ → Manage DNS Records, with nothing greyed out.**
+That is the whole permission the cutover needs, so the launch is not waiting on
+anybody else's login.
+
+Two things learned while checking:
+
+- **Wix does not allow changing the nameservers of a Wix-registered domain.**
+  The cutover therefore has to be record pointing — an A record and a CNAME —
+  and not a nameserver switch. Vercel supports this and shows the exact records
+  when the domain is added.
+- **Wix's own documentation contradicts itself** on which contributor roles may
+  touch domains; its help pages disagree about whether an Admin can connect
+  one. Do not reason from role names. Open the panel and see.
+
+Who *owns* the Wix account is still worth knowing for continuity — see the
+board email of 2026-12-16 — but it no longer blocks the launch.
 
 ### Cutover: change the records, do not transfer the domain
 

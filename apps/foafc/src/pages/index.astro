@@ -24,28 +24,46 @@ import { getPublishedPosts } from '../content/blog';
  */
 const [latestPost] = await getPublishedPosts();
 
+/*
+ * Cards, in order. The blog card only exists when there is a published post
+ * to point at.
+ *
+ * It used to fall back to a generic "Latest post" card linking to /blog/.
+ * With every post still a draft that card rendered on the live site as an
+ * invitation to an empty page — a third of the home page spent sending
+ * people to "No posts yet". A card that cannot be useful should not be
+ * there, so now it simply is not.
+ *
+ * Borrowing gear is here because John asked for ski and snowshoe hire "on the
+ * opening page". The detail — hours, address, phone — lives on the Trails
+ * page with the trailhead and parking, which is where someone planning a
+ * visit reads; this is the way in.
+ */
 const teasers = [
   {
     href: '/trails/',
     title: 'Trail Maps',
     copy: 'Distance, difficulty and a map for every trail, plus how to find the trailhead.',
   },
-  latestPost
-    ? {
-        href: `/blog/${latestPost.id}/`,
-        title: latestPost.data.title,
-        copy: latestPost.data.summary ?? 'The newest post from the trails.',
-        eyebrow: 'Latest post',
-      }
-    : {
-        href: '/blog/',
-        title: 'Latest post',
-        copy: 'Notes from the trail crew and whatever the woods are doing this month.',
-      },
+  ...(latestPost
+    ? [
+        {
+          href: `/blog/${latestPost.id}/`,
+          title: latestPost.data.title,
+          copy: latestPost.data.summary ?? 'The newest post from the trails.',
+          eyebrow: 'Latest post',
+        },
+      ]
+    : []),
   {
     href: '/events/',
     title: 'Upcoming events',
     copy: 'Races, volunteer days and community gatherings on the trails.',
+  },
+  {
+    href: '/trails/#borrowing-gear',
+    title: 'Borrowing skis and snowshoes',
+    copy: 'The Monson Public Library lends cross-country skis and snowshoes, free to patrons.',
   },
 ];
 ---
@@ -94,7 +112,7 @@ const teasers = [
       <WeatherWidget />
     </div>
 
-    <ul class="teasers">
+    <ul class={teasers.length === 4 ? 'teasers teasers--four' : 'teasers'}>
       {
         teasers.map((teaser) => (
           <li class="teaser">
