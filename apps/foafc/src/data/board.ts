@@ -2,6 +2,12 @@ import type { ImageMetadata } from 'astro';
 import jeneveParrishPhoto from '../assets/board/jeneve-parrish.jpg';
 import johnChasePhoto from '../assets/board/john-chase.webp';
 import susanChasePhoto from '../assets/board/susan-chase.jpg';
+import bridgesPhoto from '../assets/projects/bridges-culverts-ditching.jpg';
+import equipmentPhoto from '../assets/projects/grooming-equipment.jpg';
+import habitatPhoto from '../assets/projects/habitat-improvement.jpg';
+import signagePhoto from '../assets/projects/signage-wayfinding.jpg';
+import groomingPhoto from '../assets/projects/trail-grooming.jpg';
+import volunteerPhoto from '../assets/projects/volunteer-summer-maintenance.jpg';
 
 /**
  * Board of directors.
@@ -158,24 +164,96 @@ export const TRAIL_HISTORY = [
   {
     year: '2026',
     entry:
-      'The Northern Forest Center and Maine Community Foundation fund 24 four-by-three-foot trail maps, one for every junction.',
+      'The Northern Forest Center and Maine Community Foundation fund 24 four-by-three-foot trail maps, one for every junction. The Maine Community Foundation also funds a CanAm Outlander ATV with tracks, a DR 44-inch flail mower and a ski dolly. The Maine Trails Bond funds the replacement of the Bat Hollow and Eagle Pass bridges.',
   },
 ] as const;
 
 /**
- * Projects & Impact — the seven categories John Chase named on 2026-11-16,
- * replacing four that were guessed from the photo archive.
+ * Projects & Impact.
  *
- * He also asked that each one carry clickable photos. That is the January
- * pass: the Drive already holds a folder per category, which is not a
- * coincidence. See `docs/plans/december-launch.md`.
+ * John Chase named seven categories on 2026-11-16, then wrote the copy for
+ * them on 2026-12-17 ("a few final updates to include before the site goes
+ * live"). The words below are his, lightly repunctuated and nothing else:
+ * the figures — 31 culverts, six catchment basins, almost 300 volunteer
+ * hours, the make and model of both tow vehicles — are facts only he holds,
+ * and paraphrasing them would be inventing.
+ *
+ * ## Two changes to the list itself, both his
+ *
+ *   - "Volunteer trail maintenance" and "Summer trail maintenance" are now
+ *     one section, "Volunteer summer trail maintenance", at his request.
+ *     Seven categories became six.
+ *   - "Grooming equipment" became "Grooming equipment and tow vehicles",
+ *     because his copy covers the snowmobile and the ATV that pull the drags
+ *     as well as the drags themselves.
+ *
+ * Headings are sentence case, as everywhere else on the site; John wrote them
+ * in title case. That is this site's typography, not a disagreement about
+ * wording.
+ *
+ * ## Photographs
+ *
+ * He asked that each section carry a photograph, chosen from the archive. A
+ * section renders without one, so an unillustrated section is a gap and not a
+ * break.
  */
-export const PROJECTS = [
-  'Trail grooming',
-  'Signage and wayfinding',
-  'Bridges, culverts and ditching',
-  'Habitat improvement, sediment catchment basins and vernal pools',
-  'Volunteer trail maintenance',
-  'Grooming equipment',
-  'Summer trail maintenance',
-] as const;
+
+export interface Project {
+  title: string;
+  /** John's own copy, one entry per paragraph. */
+  description: readonly string[];
+  /**
+   * One photograph from the archive, if a fitting one exists. The image and
+   * its alt text are one value rather than two optional fields, so there is no
+   * way to illustrate a section and forget to describe the picture — the same
+   * reasoning as the catalogue in `trail-photos.ts`.
+   */
+  photo?: { src: ImageMetadata; alt: string };
+}
+
+export const PROJECTS: readonly Project[] = [
+  {
+    title: 'Trail grooming',
+    photo: { src: groomingPhoto, alt: 'Fresh corduroy and two sets of classic tracks running away down a sunlit trail between birches and spruce' },
+    description: [
+      'Winter trail grooming is part science and part artistry. Snow depth, amount of new snow, snow temperature, future weather forecast, and anticipated skier usage all weigh into the amount of grooming, the timing of the grooming, and the implements used to produce the highest quality skiing, snowshoeing, and fat biking surface.',
+    ],
+  },
+  {
+    title: 'Signage and wayfinding',
+    photo: { src: signagePhoto, alt: 'A junction map board beside a hand-painted sign reading Meandering Moose Loop, with two More Difficult markers below it' },
+    description: [
+      "All 24 trail junctions have 4x3' trail maps along with trail signs with ability rankings, to provide individual distances and locations of the trails through our 8.3-mile trail system. These trail maps were added in 2026 as a result of funding by the Northern Forest Center and the Maine Community Foundation.",
+    ],
+  },
+  {
+    title: 'Bridges, culverts and ditching',
+    photo: { src: bridgesPhoto, alt: 'A newly decked timber bridge carrying the trail over a streambed, tools still lying on the fresh boards' },
+    description: [
+      "Due to climate change — resulting in warmer winter temperatures, frequent snowstorms that end in rain, and summertime intensive rain events — we have had to make costly changes to manage stormwater runoff. The six small 12' and 16' bridges span ephemeral streambeds that carry stormwater intermittently during rain events and are otherwise dry. There are two larger bridges, 22' and 28' long, over Monson Stream that span this permanently flowing body of water. These two bridges are scheduled to be replaced in 2027, partially funded by the Maine Trails Bond.",
+      'The culverts carry water runoff across the trails; we have 31 culverts that help keep our trails dry in the summer and drain water out of the snow to maintain existing snow cover. Three miles of ditching have been created to elevate the trail surface and direct stormwater runoff to the culverts and under the bridges.',
+    ],
+  },
+  {
+    title: 'Habitat improvement, sediment catchment basins and vernal pools',
+    photo: { src: habitatPhoto, alt: 'A newly dug catchment basin holding water below a culvert, clouds and spruce reflected in it' },
+    description: [
+      'Six sediment catchment basins double as vernal pools in providing permanent amphibian habitats, which have been created to improve water quality and provide a year-round water source for wildlife.',
+    ],
+  },
+  {
+    title: 'Volunteer summer trail maintenance',
+    photo: { src: volunteerPhoto, alt: 'Four volunteers dragging cut brush clear of a trail through spring woods' },
+    description: [
+      'Volunteers who help in mowing, rock removal, ditch clearing, blowdown tree removal, and widening trails from encroaching vegetation are critical in providing a safe, accessible, and quality outdoor experience for all who recreate throughout the year on our trail system. In preparation for the 2026–27 ski season, almost 300 hours of volunteer time was donated.',
+    ],
+  },
+  {
+    title: 'Grooming equipment and tow vehicles',
+    photo: { src: equipmentPhoto, alt: 'A Yamaha Professional II snowmobile on a groomed trail at dusk, headlight on, with a track setter hitched behind it' },
+    description: [
+      'We currently have 2 tow vehicles. The first is a 2016 Yamaha Professional 2 four-stroke snowmobile. It has many modifications to allow it to be suitable for towing heavy grooming drags, such as the addition of Simmons Flex skis to improve turning, a front weight receptor to apply more weight on the skis to improve turning, a secondary radiator to prevent overheating while grooming at the ideal speed of between 6–9 mph, and two large LED rear-facing lights to visualize the grooming snow and tracks set. The second tow vehicle is a 2026 CanAm Outlander 850 XT with tracks, funded by the Maine Community Foundation. This machine will allow 4-season maintenance of our trails; in addition to pulling groomers and track setters, it will also be able to tow a DR flail mower for summer trail maintenance.',
+      'We have a Snowmaster 48 manufactured by Snowgroomers for early season grooming and track setting. Secondly, we use a 60" Yellowstone Grooming System Ginzu with a track setter, which is employed when snow depths are greater than 8". This device provides state-of-the-art corduroy for skate skiing and snowshoeing. The two track setters provide perfect classic tracks which also allow skiers to ski next to each other. A 6.5\' snow roller is used when the snow depth is greater than 4". Our latest addition to our grooming equipment is a hitch dragon, which allows the YTS or the Snowmaster to produce a flat groomed surface without a washboard-like trail surface.',
+    ],
+  },
+];

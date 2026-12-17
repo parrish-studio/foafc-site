@@ -1412,6 +1412,11 @@ a:hover {
 }
 
 .timeline {
+  /*
+   * Capped: these are one-line entries, and a 60rem line of them leaves the
+   * year and its sentence at opposite ends of the screen.
+   */
+  max-width: 44rem;
   margin: var(--space-4) 0 0;
   padding: 0 0 0 var(--space-6);
   list-style: none;
@@ -1450,21 +1455,87 @@ a:hover {
   margin-top: var(--space-1);
 }
 
+/*
+ * Six panels, one per project, stacked rather than tiled. They were chips in
+ * an auto-fit grid while they were bare labels; John Chase supplied the copy
+ * on 2026-12-17 and the longest is now two full paragraphs, which no 11rem
+ * column can hold. Equal-height tiles would also strand the one-sentence
+ * sections beside it in a mostly empty box.
+ */
 .projects {
   display: grid;
-  gap: var(--space-3);
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-6);
   margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .projects__item {
-  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
   border-radius: var(--radius-md);
   background-color: var(--color-surface-accent);
+}
+
+/*
+ * Photograph beside the copy once there is room for both. Below this the
+ * picture sits above the text, full width, because a 20rem column on a phone
+ * leaves neither of them legible.
+ */
+@media (min-width: 52rem) {
+  .projects__item--illustrated {
+    grid-template-columns: minmax(0, 15rem) 1fr;
+    /*
+     * Stretch, not start. The sections are wildly uneven — three lines for the
+     * vernal pools, two long paragraphs for the grooming equipment — so a fixed
+     * picture leaves either a slab of empty panel beside the short ones or
+     * below the long one. Stretched, the photograph is always exactly as tall
+     * as its section.
+     */
+    align-items: stretch;
+    column-gap: var(--space-6);
+  }
+}
+
+/*
+ * One shape for all six, whatever the camera was doing. Every photograph in
+ * the archive is portrait, and six tall images beside one-paragraph sections
+ * would leave the text floating in white space. Square crops from the centre,
+ * which each of these survives — check any replacement here before trusting it.
+ */
+.projects__photo {
+  display: block;
+  width: 100%;
+  /*
+   * `height: 100%` fills a section taller than the picture; `aspect-ratio` is
+   * what the row falls back to when the copy is shorter than that, so it sets
+   * the floor. Every photograph in the archive is portrait and gets cropped
+   * here, so check any replacement on the page rather than in the file.
+   */
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/*
+ * The margin reset and the gap rule are a pair, and this order is load-bearing:
+ * both selectors weigh the same, so whichever is declared last wins. Reversed,
+ * every paragraph after the first loses its space.
+ */
+.projects__body > * {
+  margin: 0;
+}
+
+.projects__body > * + * {
+  margin-top: var(--space-4);
+}
+
+.projects__title {
   color: var(--color-brand);
-  font-weight: 700;
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
 }
 
 /* ---------- About: the Legend ---------- */

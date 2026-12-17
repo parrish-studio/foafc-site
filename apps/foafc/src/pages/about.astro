@@ -81,29 +81,52 @@ const system = parseTrailSystem(trailsData);
       </ul>
     </section>
 
-    <div class="home-intro">
-      <section>
-        <h2>Trail history</h2>
-        <ol class="timeline">
-          {
-            TRAIL_HISTORY.map((moment) => (
-              <li class="timeline__item">
-                <span class="timeline__year">{moment.year}</span>
-                <span class="timeline__entry">{moment.entry}</span>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
+    <section>
+      <h2>Trail history</h2>
+      <ol class="timeline">
+        {
+          TRAIL_HISTORY.map((moment) => (
+            <li class="timeline__item">
+              <span class="timeline__year">{moment.year}</span>
+              <span class="timeline__entry">{moment.entry}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
 
-      <section>
-        <h2>Projects &amp; impact</h2>
-        <p>Where volunteer time and donations go.</p>
-        <ul class="projects">
-          {PROJECTS.map((project) => <li class="projects__item">{project}</li>)}
-        </ul>
-      </section>
-    </div>
+    <section>
+      <h2>Projects &amp; impact</h2>
+      <p>Where volunteer time and donations go.</p>
+      <ul class="projects">
+        {
+          PROJECTS.map((project) => (
+            <li
+              class={
+                project.photo ? 'projects__item projects__item--illustrated' : 'projects__item'
+              }
+            >
+              {project.photo && (
+                <Image
+                  class="projects__photo"
+                  src={project.photo.src}
+                  alt={project.photo.alt}
+                  widths={[320, 640]}
+                  sizes="(min-width: 52rem) 20rem, 100vw"
+                  loading="lazy"
+                />
+              )}
+              <div class="projects__body">
+                <h3 class="projects__title">{project.title}</h3>
+                {project.description.map((paragraph) => (
+                  <p class="projects__copy">{paragraph}</p>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
     {/*
       John Chase's own telling, written as a Facebook note in November 2018,

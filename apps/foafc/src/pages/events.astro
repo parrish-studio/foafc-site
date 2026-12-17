@@ -1,5 +1,5 @@
 ---
-import { formatEventDate, pastEvents, upcomingEvents } from '../data/events';
+import { eventDateText, isSingleDay, pastEvents, upcomingEvents } from '../data/events';
 import { SOCIAL } from '../data/org';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -33,7 +33,11 @@ const past = pastEvents();
             {upcoming.map((event) => (
               <li class="events__item">
                 <p class="events__date">
-                  <time datetime={event.date}>{formatEventDate(event.date)}</time>
+                  {isSingleDay(event) ? (
+                    <time datetime={event.date}>{eventDateText(event)}</time>
+                  ) : (
+                    eventDateText(event)
+                  )}
                 </p>
                 <h3 class="events__name">{event.name}</h3>
                 {event.description && <p class="events__copy">{event.description}</p>}
@@ -63,12 +67,16 @@ const past = pastEvents();
     {
       past.length > 0 && (
         <section>
-          <h2>Recently held</h2>
+          <h2>Past events</h2>
           <ul class="events events--past">
             {past.map((event) => (
               <li class="events__item">
                 <p class="events__date">
-                  <time datetime={event.date}>{formatEventDate(event.date)}</time>
+                  {isSingleDay(event) ? (
+                    <time datetime={event.date}>{eventDateText(event)}</time>
+                  ) : (
+                    eventDateText(event)
+                  )}
                 </p>
                 <h3 class="events__name">{event.name}</h3>
                 {event.description && <p class="events__copy">{event.description}</p>}
