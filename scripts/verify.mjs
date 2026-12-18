@@ -404,7 +404,7 @@ if (builtPages === null) {
 } else {
   // Words that legitimately run letters together. Keep this short: every
   // entry here is a check that no longer runs.
-  const allowed = [/PayPal/g, /GitHub/g, /YouTube/g, /OpenStreetMap/g, /JavaScript/g];
+  const allowed = [/PayPal/g, /GitHub/g, /YouTube/g, /OpenStreetMap/g, /JavaScript/g, /CanAm/g];
   const suspicious = /[a-z]{2,}(?:[A-Z][a-z]|\d|[:;,.][A-Za-z])|\d[a-z]{3,}/g;
 
   for (const file of builtPages) {

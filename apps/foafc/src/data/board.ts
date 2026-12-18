@@ -66,7 +66,10 @@ export const BOARD: readonly BoardMember[] = [
     photo: johnChasePhoto,
   },
   {
-    name: 'Susan Chase',
+    // "Susan Fierce Chase" is what she asked to be called here, by email on
+    // 2026-12-18. The governance document and her own bio say "Susan Chase";
+    // this is her own preference for the website, not a mistake to correct.
+    name: 'Susan Fierce Chase',
     role: 'Treasurer',
     // Her own words, from her email of 2026-09-27. The leading "Susan Fierce
     // Chase:" is dropped because the card already carries her name.
@@ -253,7 +256,7 @@ export const PROJECTS: readonly Project[] = [
     photo: { src: equipmentPhoto, alt: 'A Yamaha Professional II snowmobile on a groomed trail at dusk, headlight on, with a track setter hitched behind it' },
     description: [
       'We currently have 2 tow vehicles. The first is a 2016 Yamaha Professional 2 four-stroke snowmobile. It has many modifications to allow it to be suitable for towing heavy grooming drags, such as the addition of Simmons Flex skis to improve turning, a front weight receptor to apply more weight on the skis to improve turning, a secondary radiator to prevent overheating while grooming at the ideal speed of between 6–9 mph, and two large LED rear-facing lights to visualize the grooming snow and tracks set. The second tow vehicle is a 2026 CanAm Outlander 850 XT with tracks, funded by the Maine Community Foundation. This machine will allow 4-season maintenance of our trails; in addition to pulling groomers and track setters, it will also be able to tow a DR flail mower for summer trail maintenance.',
-      'We have a Snowmaster 48 manufactured by Snowgroomers for early season grooming and track setting. Secondly, we use a 60" Yellowstone Grooming System Ginzu with a track setter, which is employed when snow depths are greater than 8". This device provides state-of-the-art corduroy for skate skiing and snowshoeing. The two track setters provide perfect classic tracks which also allow skiers to ski next to each other. A 6.5\' snow roller is used when the snow depth is greater than 4". Our latest addition to our grooming equipment is a hitch dragon, which allows the YTS or the Snowmaster to produce a flat groomed surface without a washboard-like trail surface.',
+      'We have a Snowmaster 48 manufactured by Snowgroomers for early season grooming and track setting. Secondly, we use a 60" Yellowstone Track Systems Ginzu with a track setter, which is employed when snow depths are greater than 8". This device provides state-of-the-art corduroy for skate skiing and snowshoeing. The two track setters provide perfect classic tracks which also allow skiers to ski next to each other. A 6.5\' snow roller is used when the snow depth is greater than 4". Our latest addition to our grooming equipment is a hitch dragon, which allows the YTS or the Snowmaster to produce a flat groomed surface without a washboard-like trail surface.',
     ],
   },
 ];

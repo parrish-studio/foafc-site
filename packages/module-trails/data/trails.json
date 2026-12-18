@@ -1,5 +1,5 @@
 {
-  "source": "Canva doc 'Trail System Information' (copied 2026-10-10)",
+  "source": "Canva doc 'Trail System Information' (copied 2026-10-10). Ability rankings corrected by John Chase, 2026-12-18 — seven of the twelve were wrong in the Canva doc, so prefer his list over that document for difficulty.",
   "system": {
     "name": "A Fierce Chase Cross Country Ski Trails",
     "location": "Monson, Maine",
@@ -31,7 +31,7 @@
       "description": "Open views past an old orchard. Classic only.",
       "miles": 1.16,
       "km": 1.87,
-      "difficulty": "easy",
+      "difficulty": "more-difficult",
       "skateSkiing": false,
       "oneWay": false
     },
@@ -41,7 +41,7 @@
       "description": "Intermediate eastern loop. Classic only.",
       "miles": 0.96,
       "km": 1.55,
-      "difficulty": "easy",
+      "difficulty": "more-difficult",
       "skateSkiing": false,
       "oneWay": false
     },
@@ -51,7 +51,7 @@
       "description": "Namesake loop through mixed forest.",
       "miles": 0.92,
       "km": 1.48,
-      "difficulty": "more-difficult",
+      "difficulty": "easy",
       "skateSkiing": true,
       "oneWay": false
     },
@@ -61,7 +61,7 @@
       "description": "Gentle rolling loop, great for beginners.",
       "miles": 0.69,
       "km": 1.48,
-      "difficulty": "more-difficult",
+      "difficulty": "easy",
       "skateSkiing": true,
       "oneWay": false,
       "dataCheck": "Source km duplicates Fierce Fisher; 0.69 mi is about 1.11 km. Confirm."
@@ -82,7 +82,7 @@
       "description": "Short but punchy with tight turns.",
       "miles": 0.46,
       "km": 0.76,
-      "difficulty": "most-difficult",
+      "difficulty": "more-difficult",
       "skateSkiing": true,
       "oneWay": false
     },
@@ -92,7 +92,7 @@
       "description": "Short connector through the heart.",
       "miles": 0.38,
       "km": 0.61,
-      "difficulty": "more-difficult",
+      "difficulty": "easy",
       "skateSkiing": true,
       "oneWay": false
     },
@@ -102,7 +102,7 @@
       "description": "Quick spur linking the western loops.",
       "miles": 0.37,
       "km": 0.59,
-      "difficulty": "more-difficult",
+      "difficulty": "easy",
       "skateSkiing": true,
       "oneWay": false
     },
